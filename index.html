@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f1ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wolkenlos">
+<title>Wolkenlos Tagebuch</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15101d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preload" href="fonts/nunito-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fredoka;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}
+/* VOICE: zärtlich und ermutigend, wie eine Freundin, die jeden Abend nachfragt
+   IDEA: ein Wetterbericht für den Kopf – jeder Tag ein kleines Himmelsbild
+   PICTURE: „Wölkchen“, eine Maskottchen-Wolke, deren Gesicht und Wetter live auf Stimmung und Schmerz reagiert
+   COLOUR and TYPE: Lavendelhimmel + Pflaumen-Tinte, Rosé als Akzent, Pfirsich als Wärme; Fredoka + Nunito
+   LAYOUT: eine ruhige Spalte – Wölkchen oben, Schritt-Karten darunter, Tab-Leiste unten am Handy */
+:root{color-scheme:light;
+--bg:#f7f1ff;--bg2:#efe5ff;--card:#fff;--ink:#2a1b3d;--ink2:#6b5b80;--line:#e8ddf5;
+--rose:#e0407a;--rose-soft:#ffe3ee;--lav:#7c5cf0;--lav-soft:#efe8ff;--peach:#ff9a6b;
+--on-accent:#fff;--on-hi:#fff;--p-lo:#ffd3e2;--p-hi:#9e1040;
+--c1:#257de0;--c2:#f47230;--c3:#00b894;
+--m1:#ffffff;--m2:#ebe3ff;--m3:#d3cbe4;--skin:#ffd9c4;--hair:#6b4380;
+--shadow:0 1px 2px rgb(70 40 110/.05),0 10px 30px rgb(70 40 110/.08);--r:24px}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#15101d;--bg2:#1f1729;--card:#231a30;--ink:#f3ecff;--ink2:#b8a9cb;--line:#382c48;
+--rose:#ff79a6;--rose-soft:#47213a;--lav:#a993ff;--lav-soft:#2e2445;--peach:#ffa47a;
+--on-accent:#2a0f1f;--on-hi:#2a0f1f;--p-lo:#4d2440;--p-hi:#ff9cbd;
+--c1:#338ced;--c2:#e76624;--c3:#00a888;
+--m1:#f6f0ff;--m2:#ddd0ff;--m3:#bdb2d6;--skin:#f2c7b0;--hair:#8a5ea3;
+--shadow:0 1px 2px rgb(0 0 0/.3),0 10px 30px rgb(0 0 0/.25)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg:#15101d;--bg2:#1f1729;--card:#231a30;--ink:#f3ecff;--ink2:#b8a9cb;--line:#382c48;
+--rose:#ff79a6;--rose-soft:#47213a;--lav:#a993ff;--lav-soft:#2e2445;--peach:#ffa47a;
+--on-accent:#2a0f1f;--on-hi:#2a0f1f;--p-lo:#4d2440;--p-hi:#ff9cbd;
+--c1:#338ced;--c2:#e76624;--c3:#00a888;
+--m1:#f6f0ff;--m2:#ddd0ff;--m3:#bdb2d6;--skin:#f2c7b0;--hair:#8a5ea3;
+--shadow:0 1px 2px rgb(0 0 0/.3),0 10px 30px rgb(0 0 0/.25)}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;color:var(--ink);font:16px/1.55 Nunito,ui-rounded,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+ background:radial-gradient(900px 420px at 0% -5%,var(--bg2),transparent 65%),radial-gradient(800px 380px at 105% 0%,var(--rose-soft),transparent 60%),var(--bg);background-repeat:no-repeat}
+h1,h2,h3,h4,.disp{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,40px)}h3{font-size:21px}
+p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+[hidden]{display:none!important}
+
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px max(4vw,14px);padding-top:max(10px,env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-family:Fredoka,sans-serif;font-weight:600;font-size:21px;white-space:nowrap}
+.logo svg{width:34px;height:28px}
+.tabs{display:flex;gap:4px;margin-inline-start:auto}
+.tab{border:0;background:none;padding:8px 14px;border-radius:999px;font-weight:800;color:var(--ink2);min-height:44px;display:flex;align-items:center;gap:7px}
+.tab svg{width:20px;height:20px}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--ink2);display:flex;align-items:center;gap:6px;min-height:36px;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ink2)}
+.pill.cloud i{background:var(--c3)}.pill.slow i{background:var(--peach)}
+.gear{border:0;background:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink2)}
+.gear svg{width:22px;height:22px}
+
+main{padding:20px max(4vw,14px) 60px}
+.view{max-width:760px;margin:0 auto;display:grid;gap:18px}
+.view.wide{max-width:1120px}
+.card{background:var(--card);border-radius:var(--r);padding:clamp(18px,3vw,28px);box-shadow:var(--shadow);border:1px solid var(--line)}
+.lead{color:var(--ink2);font-size:17px;max-width:62ch}
+.hint{color:var(--ink2);font-size:14px}
+.sub{color:var(--ink2);font-size:14px;margin-top:4px}
+
+/* Heute */
+.datebar{display:flex;align-items:center;gap:12px}
+.datebar .dt{flex:1}
+.datebar .dt p{color:var(--ink2);font-weight:700}
+.rnd{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:24px;line-height:1;display:grid;place-items:center;box-shadow:var(--shadow)}
+.rnd:disabled{opacity:.35;cursor:default}
+.hero{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:16px;align-items:center}
+.mascot svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgb(90 60 150/.18));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:24px 24px 24px 6px;padding:16px 20px;font-weight:700;font-size:18px;box-shadow:var(--shadow);position:relative}
+.saved{margin-top:10px;color:var(--ink2);font-size:14px;font-weight:700;padding-inline-start:6px}
+.saved b{color:var(--rose)}
+.steps{display:flex;gap:6px}
+.stp{flex:1;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:8px 4px;font-weight:800;font-size:13px;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:5px;min-height:54px}
+.stp i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.stp.done i{background:var(--rose)}
+.stp.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stepcard{display:grid;gap:22px}
+.q h3{font-size:20px}
+.q .hint{margin-top:3px}
+.grp{font-size:14px;color:var(--ink2);font-family:Nunito,sans-serif;font-weight:800;margin:4px 0 -10px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sc{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:10px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:70px;font-size:12.5px;font-weight:800;color:var(--ink2);line-height:1.15;text-align:center;transition:transform .15s,background .15s}
+.sc svg{width:36px;height:36px}
+.sc .num{font-family:Fredoka,sans-serif;font-size:24px;line-height:36px;color:var(--ink)}
+.sc.on{border-color:var(--lav);background:var(--lav-soft);color:var(--ink);transform:translateY(-3px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 15px;min-height:44px;font-weight:700;font-size:15px;color:var(--ink2);transition:background .15s}
+.chip.on{background:var(--rose);border-color:var(--rose);color:var(--on-accent)}
+.chipw{display:inline-flex;align-items:center}
+.chipw .chip{border-start-end-radius:0;border-end-end-radius:0;border-inline-end:0}
+.x{border:1.5px solid var(--line);background:var(--card);border-radius:0 999px 999px 0;min-height:44px;width:34px;color:var(--ink2);font-size:18px}
+.chipw .chip.on+.x{background:var(--rose);border-color:var(--rose);color:var(--on-accent)}
+.addrow{display:flex;gap:8px;margin-top:10px}
+input[type=text],input[type=time],textarea{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 14px;font-size:16px;min-height:46px;width:100%}
+textarea{resize:vertical;line-height:1.5}
+input:disabled{opacity:.45}
+.btn{border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:800;min-height:48px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.rose{background:var(--rose);color:var(--on-accent)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:15px}
+.btn:disabled{opacity:.5;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.stepnav{display:flex;justify-content:space-between;gap:10px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--bg2);border-radius:22px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:18px;padding:9px 18px;font-weight:800;min-height:44px;color:var(--ink2)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bigbtn{border:2px solid var(--line);background:var(--card);border-radius:22px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:17px;min-height:120px}
+.bigbtn svg{width:70px;height:48px}
+.bigbtn.on{border-color:var(--rose);background:var(--rose-soft)}
+.bk{display:grid;gap:12px;background:var(--rose-soft);border-color:transparent}
+.bigbtn.on.free{border-color:var(--lav);background:var(--lav-soft)}
+.sec{display:grid;gap:22px;border-top:1px dashed var(--line);padding-top:20px}
+.pain{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.pv{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;align-content:center;background:var(--rose-soft);text-align:center}
+.pv span{font-family:Fredoka,sans-serif;font-size:34px;line-height:1}
+.pv small{font-size:11.5px;font-weight:800;color:var(--ink2)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:16px;border-radius:99px;background:linear-gradient(90deg,var(--p-lo),var(--p-hi));margin:14px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--card);border:4px solid var(--rose);box-shadow:0 3px 10px rgb(0 0 0/.2)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--card);border:4px solid var(--rose)}
+input[type=range].unset::-webkit-slider-thumb{border-color:var(--ink2)}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);font-weight:700;padding:0 8px;margin-top:-8px}
+.headwrap{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;align-items:center}
+.head{width:100%;height:auto}
+.head .half{fill:transparent;cursor:pointer;transition:fill .2s}
+.head .half:hover{fill:rgb(255 255 255/.12)}
+.head .half.on{fill:var(--rose);fill-opacity:.55}
+.head text{font:800 15px Nunito,sans-serif;fill:var(--ink2)}
+.seg.col{display:grid;grid-template-columns:1fr 1fr}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.times label{font-weight:800;font-size:14px;color:var(--ink2);display:grid;gap:4px}
+.check{display:flex;align-items:center;gap:10px;font-weight:700;margin-top:10px;min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--rose)}
+.dur{font-weight:800;color:var(--rose);margin-top:6px}
+.note{background:var(--lav-soft);border-radius:18px;padding:14px 18px;font-weight:700}
+.note.warn{background:var(--rose-soft)}
+.sub2{font-weight:800;font-size:14px;color:var(--ink2);margin:0 0 6px}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper output{font-family:Fredoka,sans-serif;font-size:28px;min-width:4ch;text-align:center}
+.counter{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cups{display:flex;gap:2px;flex-wrap:wrap;flex:1}
+.cups button{border:0;background:none;padding:6px 3px;color:var(--ink2);min-height:44px}
+.cnt{font-weight:800;color:var(--ink2);font-size:14px;white-space:nowrap}
+.med{border:1.5px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:12px;background:var(--bg)}
+.med header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.med header b{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px}
+.med .row2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}
+.eff{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.eff button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:6px 2px;font-size:12px;font-weight:800;color:var(--ink2);min-height:56px;line-height:1.15}
+.eff button b{display:block;font-family:Fredoka,sans-serif;font-size:20px;color:var(--ink)}
+.eff button.on{border-color:var(--lav);background:var(--lav-soft);color:var(--ink)}
+.tiny{border:0;background:none;color:var(--ink2);font-weight:800;font-size:14px;min-height:44px;padding:0 6px}
+.namecard{display:grid;gap:12px}
+
+/* Mobil-Schnelleingabe */
+.qb{display:grid;gap:12px;scroll-margin-top:84px}
+.hours{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.hr{border:2px solid var(--line);background:var(--card);border-radius:16px;min-height:54px;font:600 21px Fredoka,sans-serif;color:var(--ink)}
+.hr.on{border-color:var(--lav);background:var(--lav-soft)}
+.hr.near{border-style:dashed;border-color:var(--lav)}
+.fine{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;color:var(--ink2)}
+.fine output{min-width:9ch;text-align:center;color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.pb{aspect-ratio:1;border:0;border-radius:14px;background:var(--c);font:600 20px Fredoka,sans-serif;color:var(--ink);min-height:44px;transition:transform .12s}
+.pb.hi{color:var(--on-hi)}
+.pb.on{outline:3px solid var(--ink);outline-offset:2px;transform:scale(1.08)}
+.tf{display:grid;gap:4px}.tf>label{font-weight:800;font-size:14px;color:var(--ink2)}
+.tin{display:flex;gap:6px}.tin input{flex:1}
+.now{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:0 10px;font-weight:800;font-size:13px;min-height:46px;color:var(--ink2)}
+.grpd{border:1.5px solid var(--line);border-radius:18px;padding:0 14px;background:var(--bg)}
+.grpd summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:50px;font-weight:800;cursor:pointer}
+.grpd summary::-webkit-details-marker{display:none}
+.grpd summary::after{content:"";margin-inline-start:auto;width:9px;height:9px;border-right:2.5px solid var(--ink2);border-bottom:2.5px solid var(--ink2);transform:rotate(45deg);transition:transform .2s}
+.grpd[open] summary::after{transform:rotate(-135deg)}
+.grpd[open]{padding-bottom:14px}
+.badge{background:var(--rose);color:var(--on-accent);border-radius:99px;font-size:12px;padding:1px 8px}
+.trig{display:grid;gap:10px}.trig .grp{margin:6px 0 0}
+.stepnav{align-items:center;gap:8px}.sp{flex:1}
+.qb>.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.btn.icon{width:48px;padding:0;font-size:24px}
+
+/* Kalender */
+.calhead{display:flex;align-items:center;gap:12px}
+.calhead h1{flex:1;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{text-align:center;font-size:13px;font-weight:800;color:var(--ink2)}
+.day{aspect-ratio:1;border-radius:14px;border:1.5px solid var(--line);background:var(--card);position:relative;font-weight:800;font-size:15px;display:grid;place-items:center;padding:0;color:var(--ink)}
+.day.ha{background:var(--c);border-color:transparent}
+.day.hi{color:var(--on-hi)}
+.day.free{background:var(--lav-soft);border-color:transparent}
+.day.today{outline:2.5px solid var(--ink);outline-offset:2px}
+.day:disabled{opacity:.35;cursor:default}
+.mks{position:absolute;bottom:5px;display:flex;gap:3px}
+.mk{width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 1.5px var(--card)}
+.mk.m1{background:var(--lav)}.mk.m2{background:var(--peach)}.mk.m3{background:var(--rose)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px;color:var(--ink2);font-weight:700;margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.legend i.dot{border-radius:50%}
+.ramp{width:90px!important;background:linear-gradient(90deg,var(--p-lo),var(--p-hi))}
+
+/* Muster */
+.dhead{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between}
+.dhead .t{flex:1 1 380px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow)}
+.kpi .v{font-family:Fredoka,sans-serif;font-size:clamp(28px,4.5vw,38px);line-height:1.05;white-space:nowrap}
+.kpi .v small{font-size:16px;color:var(--ink2)}
+.kpi .l{font-size:13.5px;color:var(--ink2);font-weight:800}
+.kpi .d{font-size:13px;color:var(--ink2);margin-top:4px}
+.kpi.key{background:var(--rose-soft);border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.fig{position:relative;min-height:240px;margin-top:12px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:pan-y}
+.fig text.ax{font:700 11.5px Nunito,sans-serif;fill:var(--ink2)}
+.rows{display:grid;gap:2px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;font-size:14.5px}
+.rl{font-weight:700;line-height:1.25;overflow-wrap:anywhere;hyphens:auto}
+.rt{position:relative;height:12px;background:var(--bg2);border-radius:99px}
+.rt>i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.rt>.base{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);border-radius:2px}
+.rt>.pt{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}
+.rt>.pt.a{background:var(--rose)}.rt>.pt.b{background:var(--c1)}
+.rt>.ln{position:absolute;top:50%;height:3px;margin-top:-1.5px;background:var(--ink2);opacity:.35}
+.rv{font-size:13.5px;font-weight:800;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.ins{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.ins li{background:var(--lav-soft);border-radius:16px;padding:12px 16px;font-weight:700}
+.banner{background:var(--peach);color:#2a1b3d;border-radius:18px;padding:12px 16px;font-weight:800;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.empty{text-align:center;display:grid;gap:14px;justify-items:center;padding:30px 20px}
+.empty svg{width:180px}
+
+/* Export */
+.mini{margin:12px 0 16px;padding:0;list-style:none;display:grid;gap:4px;font-size:15px}
+.mini b{font-variant-numeric:tabular-nums}
+.ai{margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px 18px;font-size:15.5px;max-height:560px;overflow:auto}
+.ai h4{font-size:17px;margin:14px 0 6px}.ai h4:first-child{margin-top:0}
+.ai p{margin:6px 0}.ai ul{margin:6px 0;padding-inline-start:20px}
+.thinking{font-weight:800;color:var(--ink2);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+details summary{cursor:pointer;font-weight:800;color:var(--ink2);margin-top:14px;min-height:32px}
+details textarea{margin-top:8px;font-size:13px;font-family:ui-monospace,monospace}
+.danger{color:var(--rose)}
+
+/* Overlays */
+.ov{position:fixed;inset:0;background:rgb(30 15 45/.5);display:grid;place-items:center;z-index:50;padding:20px}
+.sheet{background:var(--card);border-radius:30px;padding:30px 26px;max-width:440px;width:100%;position:relative;overflow:hidden;display:grid;gap:14px;box-shadow:0 30px 80px rgb(0 0 0/.3)}
+.sheet.c{text-align:center;justify-items:center}
+.sheet .mascot{width:170px}
+.heart{position:absolute;bottom:-30px;width:26px;height:26px;animation:rise 2.6s ease-out forwards;opacity:0}
+@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(-460px) scale(1.15) rotate(18deg)}}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:800;font-size:15px;z-index:70;opacity:0;transition:.25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:8px 11px;border-radius:12px;z-index:60;max-width:260px;opacity:0;white-space:pre-line;line-height:1.4}
+#tip.on{opacity:1}
+.foot{max-width:760px;margin:10px auto 0;color:var(--ink2);font-size:13px;text-align:center}
+
+@media(max-width:760px){
+ .top{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
+ .stepnav{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));z-index:15;pointer-events:none}
+ .stepnav .btn{pointer-events:auto;box-shadow:0 8px 22px rgb(40 20 70/.28)}
+ .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 6px max(6px,env(safe-area-inset-bottom));z-index:30;box-shadow:0 -8px 30px rgb(70 40 110/.08)}
+ .tab{flex-direction:column;gap:2px;font-size:12px;padding:6px 2px;flex:1;border-radius:16px;min-height:54px}
+ .tab.on{box-shadow:none;background:var(--lav-soft)}
+ main{padding-bottom:110px}
+ #toast{bottom:96px}
+ .logo span{display:none}
+ .pill{margin-inline-start:auto}
+}
+@media(max-width:600px){
+ main{padding-top:12px}
+ .view{gap:14px}
+ h1{font-size:26px}
+ .datebar .dt p{font-size:14px}
+ .rnd{width:42px;height:42px}
+ .hero{grid-template-columns:86px minmax(0,1fr);gap:10px}
+ .bubble{font-size:15px;padding:10px 14px;border-radius:18px 18px 18px 4px}
+ .saved{font-size:12.5px;margin-top:6px}
+ .card{padding:16px;border-radius:20px}
+ .stepcard{gap:24px}
+ .q h3{font-size:18px}
+ .pgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .big .bigbtn{min-height:104px}
+ .eff button{font-size:11px}
+ .times{grid-template-columns:1fr}
+ .chip{padding:8px 13px;font-size:14.5px}
+ .sc{font-size:11px;min-height:66px}.sc svg{width:30px;height:30px}
+ .headwrap{grid-template-columns:minmax(0,140px) minmax(0,1fr)}
+ .seg.col{grid-template-columns:1fr}
+ .seg.col button{padding:8px 10px}
+ .med .row2{grid-template-columns:1fr}
+ .row{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+ .row .rt{grid-column:1/-1;grid-row:2}
+ .stp{font-size:11.5px}
+ .day{font-size:13px;border-radius:11px}
+ .mk{width:5px;height:5px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="logo"><svg viewBox="0 0 64 52" aria-hidden="true"><circle cx="20" cy="30" r="13" fill="var(--m1)"/><circle cx="33" cy="21" r="17" fill="var(--m1)"/><circle cx="48" cy="30" r="12" fill="var(--m1)"/><rect x="10" y="28" width="48" height="16" rx="8" fill="var(--m1)"/><path d="M10 34a14 14 0 0 0 48 0" fill="none"/><circle cx="28" cy="29" r="2.2" fill="#2a1b3d"/><circle cx="40" cy="29" r="2.2" fill="#2a1b3d"/><path d="M30 35q4 3 8 0" stroke="#2a1b3d" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="34" rx="3" ry="1.8" fill="#ff7aa5" opacity=".5"/><ellipse cx="44" cy="34" rx="3" ry="1.8" fill="#ff7aa5" opacity=".5"/></svg><span>Wolkenlos</span></div>
+ <nav class="tabs" aria-label="Bereiche">
+  <button class="tab" data-view="heute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="4"/><path d="M9 1.5v1.5M2.5 9H1M3.8 3.8l1 1M14.2 3.8l-1 1"/><path d="M8 20h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.5 1.5A3.3 3.3 0 0 0 8 20z" fill="var(--card)"/></svg>Heute</button>
+  <button class="tab" data-view="kalender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8.5" cy="15" r="1" fill="currentColor"/><circle cx="15.5" cy="15" r="1" fill="currentColor"/></svg>Kalender</button>
+  <button class="tab" data-view="muster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/><path d="M19 4l1 2 2 .3-1.5 1.4.4 2.1L19 8.8l-1.9 1 .4-2.1L16 6.3 18 6z" fill="currentColor" stroke-width="1"/></svg>Muster</button>
+  <button class="tab" data-view="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/></svg>Teilen</button>
+ </nav>
+ <button class="pill" id="pill" data-act="settings" title="Speicherort & Einstellungen"><i></i><span id="pillt">Auf diesem Gerät</span></button>
+ <button class="gear" data-act="settings" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+
+<main>
+ <section class="view" id="v-heute"></section>
+ <section class="view" id="v-kalender" hidden></section>
+ <section class="view wide" id="v-muster" hidden></section>
+ <section class="view wide" id="v-export" hidden></section>
+ <p class="foot">Wolkenlos ist ein persönliches Tagebuch und ersetzt keine ärztliche Beratung. Bei neuen, ungewohnt starken oder plötzlich einsetzenden Kopfschmerzen bitte ärztlich abklären lassen.</p>
+</main>
+
+<div class="ov" id="done" hidden>
+ <div class="sheet c" id="doneSheet">
+  <div class="mascot" id="doneMascot"></div>
+  <h2 class="disp" style="font-size:28px">Gespeichert!</h2>
+  <p id="doneTxt" class="lead"></p>
+  <div class="btns" style="justify-content:center"><button class="btn rose" data-view="muster">Muster ansehen</button><button class="btn ghost" data-act="close-ov">Schließen</button></div>
+ </div>
+</div>
+
+<div class="ov" id="set" hidden>
+ <div class="sheet">
+  <h2 class="disp" style="font-size:26px">Einstellungen</h2>
+  <label class="sub2" for="setName">Dein Name (für die Begrüßung und den Arztbericht)</label>
+  <input type="text" id="setName" maxlength="40" placeholder="z. B. Lena">
+  <div class="note" id="setStore"></div>
+  <div class="btns"><button class="btn ghost sm" data-act="dl-backup">Jetzt sichern</button><button class="btn ghost sm" data-act="demo">Beispieldaten ansehen</button><button class="btn sm" data-act="close-ov">Fertig</button></div>
+ </div>
+</div>
+
+<div id="tip" role="status"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const D = document;
+const $ = (s, r = D) => r.querySelector(s);
+const $$ = (s, r = D) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const keyOf = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (k, n) => { const d = parseKey(k); d.setDate(d.getDate() + n); return keyOf(d); };
+const dayDiff = (a, b) => Math.round((parseKey(a) - parseKey(b)) / 864e5);
+const today = () => keyOf(new Date());
+const fmt = (x, d = 1) => x == null || isNaN(x) ? '–' : Number(x).toFixed(d).replace('.', ',');
+const pct = x => x == null || isNaN(x) ? '–' : Math.round(x * 100) + ' %';
+const avg = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+const clone = o => JSON.parse(JSON.stringify(o));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const WDL = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const MON = ['Jänner','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const dayLabel = k => { const d = parseKey(k); return WDL[d.getDay()] + ', ' + d.getDate() + '. ' + MON[d.getMonth()]; };
+const shortDate = k => { const d = parseKey(k); return d.getDate() + '.' + (d.getMonth() + 1) + '.'; };
+const nowHM = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+
+/* ---------- Auswahl-Optionen ---------- */
+const MOOD_L = ['Sehr schlecht','Eher schlecht','Okay','Gut','Richtig gut'];
+const EN_L = ['Leer','Müde','Geht so','Wach','Voller Energie'];
+const ST_L = ['Entspannt','Etwas','Mittel','Ziemlich','Sehr gestresst'];
+const SQ_L = ['Sehr schlecht','Schlecht','Okay','Gut','Erholsam'];
+const FEELINGS = ['Fröhlich','Ruhig','Ausgeglichen','Dankbar','Motiviert','Verliebt','Gestresst','Nervös','Ängstlich','Traurig','Gereizt','Überfordert','Einsam','Erschöpft'];
+const QUALITY = ['Pochend / pulsierend','Drückend','Stechend','Dumpf','Ziehend'];
+const SIDES = ['Links','Rechts','Beidseitig','Wechselnd'];
+const AURA = ['Flimmern / Zickzacklinien','Blinde Flecken / Sehausfall','Kribbeln oder Taubheit','Sprach- oder Wortfindungsstörungen','Sonstige Aura'];
+const SYMPTOMS = ['Lichtempfindlichkeit','Geräuschempfindlichkeit','Geruchsempfindlichkeit','Übelkeit','Erbrechen','Appetitlosigkeit','Schwindel','Gedrückte Stimmung','Erschöpfung / Müdigkeit','Konzentrationsprobleme','Nacken- oder Schulterschmerzen','Schlimmer bei Bewegung','Reizbarkeit','Berührungsempfindliche Kopfhaut','Tränende Augen / laufende Nase','Heißhunger','Häufiges Gähnen','Frösteln'];
+const TRIGGERS = [
+ ['Schlaf & Körper',['Zu wenig Schlaf','Zu viel Schlaf','Unruhiger Schlaf','Zyklus / Hormone','Nackenverspannung','Zähneknirschen','Infekt / krank']],
+ ['Essen & Trinken',['Mahlzeit ausgelassen','Zu wenig getrunken','Alkohol','Viel Koffein','Weniger Koffein als sonst','Schokolade','Käse / gereifte Lebensmittel','Fertigessen / Glutamat','Viel Zucker']],
+ ['Umgebung',['Wetterumschwung','Föhn','Hitze / Schwüle','Kälte','Grelles oder flackerndes Licht','Lärm','Starke Gerüche / Parfum','Viel Bildschirmzeit','Stickige Luft']],
+ ['Alltag & Gefühle',['Stress','Entspannung nach Stress','Streit / Konflikt','Emotionale Belastung','Viele Termine / Hektik','Reisen / Zeitumstellung','Unregelmäßiger Tagesablauf','Intensiver Sport','Wenig Bewegung']]
+];
+const ALL_TRIG = new Set(TRIGGERS.flatMap(g => g[1]));
+const MEDS = [['Triptan','z. B. Sumatriptan 50 mg'],['Seractil','z. B. 400 mg'],['Ibuprofen','z. B. 400 mg']];
+const EFF = ['Keine','Leicht besser','Deutlich besser','Schmerzfrei'];
+const METRICS = [['mood','Stimmung',1,5],['energy','Energie',1,5],['stress','Stress',1,5],['sleepH','Schlaf (Std.)',0,12],['sleepQ','Schlafqualität',1,5],['water','Wasser (Gläser)',0,12],['caffeine','Koffein (Tassen)',0,8]];
+const painLabel = i => i == null ? 'wählen' : i <= 3 ? 'leicht' : i <= 6 ? 'mittel' : i <= 8 ? 'stark' : 'sehr stark';
+const pc = i => `color-mix(in oklab, var(--p-lo), var(--p-hi) ${Math.round(((i ?? 5) - 1) / 9 * 100)}%)`;
+
+/* ---------- Zustand ---------- */
+const LS = 'wolkenlos.v1';
+const VIEWS = ['heute','kalender','muster','export'];
+let entries = {};
+let settings = { name: '', customTriggers: [], customSymptoms: [], customFeelings: [], askedName: false };
+let demo = null, mode = 'local', cloud = null, unsub = null, migrated = false;
+let sample = null, dl = null, aiCtl = null;
+const pending = new Set(), queued = new Set();
+let wq = Promise.resolve();
+let curDate = today(), draft = null, step = 0, dirty = false, saveT = null, setT = null;
+let view = 'heute', range = '30', calMonth = today().slice(0, 7);
+let observers = [];
+
+const blank = date => ({ date, mood: null, energy: null, stress: null, feelings: [], sleepH: null, sleepQ: null, water: null, caffeine: null, meals: null, activity: null, period: null, headache: null,
+ pain: { intensity: null, side: null, quality: [], start: '', end: '', ongoing: false, aura: null, auraTypes: [], hasSymptoms: null, symptoms: [] }, meds: [], triggers: [], note: '' });
+function normalize(e, date) {
+ const b = blank(date || e?.date);
+ if (!e || typeof e !== 'object') return b;
+ const o = { ...b, ...e, pain: { ...b.pain, ...(e.pain || {}) } };
+ for (const k of ['feelings','meds','triggers']) if (!Array.isArray(o[k])) o[k] = [];
+ for (const k of ['quality','auraTypes','symptoms']) if (!Array.isArray(o.pain[k])) o.pain[k] = [];
+ o.meds = o.meds.filter(m => m && typeof m === 'object').map(m => ({ kind: String(m.kind || 'Andere'), detail: String(m.detail || ''), time: String(m.time || ''), effect: m.effect == null ? null : +m.effect }));
+ o.date = date || o.date;
+ return o;
+}
+const meaningful = e => ['mood','energy','stress','sleepH','sleepQ','water','caffeine','meals','activity','period','headache'].some(k => e[k] != null) || e.feelings.length || e.meds.length || e.triggers.length || (e.note || '').trim();
+const getData = () => demo || entries;
+const getP = (o, p) => p.split('.').reduce((a, k) => a == null ? a : a[k], o);
+const setP = (o, p, v) => { const ks = p.split('.'); const last = ks.pop(); const t = ks.reduce((a, k) => a[k], o); t[last] = v; };
+function durH(p) {
+ if (!p || !p.start || p.ongoing || !p.end) return null;
+ const [a, b] = p.start.split(':').map(Number), [c, d] = p.end.split(':').map(Number);
+ let m = (c * 60 + d) - (a * 60 + b); if (m < 0) m += 1440;
+ return m / 60;
+}
+const durText = h => h == null ? '' : h < 1 ? Math.round(h * 60) + ' Min.' : fmt(h, 1).replace(',0', '') + ' Std.';
+const medName = m => m.kind === 'Andere' ? (m.detail.trim() || 'Anderes') : m.kind;
+
+/* ---------- Speichern: lokal + Cloud ---------- */
+function lsLoad() {
+ for (const key of [LS, LS + '.bak']) {
+  try { const j = JSON.parse(localStorage.getItem(key) || 'null'); if (j && j.entries) { entries = j.entries; settings = { ...settings, ...(j.settings || {}) }; return; } } catch (e) {}
+ }
+}
+let lsWarned = false;
+function lsSave() {
+ try {
+  const json = JSON.stringify({ entries, settings });
+  localStorage.setItem(LS, json);
+  if (localStorage.getItem(LS + '.day') !== today() && Object.keys(entries).length) { localStorage.setItem(LS + '.bak', json); localStorage.setItem(LS + '.day', today()); }
+ } catch (e) { if (!lsWarned) { lsWarned = true; toast('Speichern im Browser klappt hier nicht (privater Modus?) – bitte normal öffnen.'); } }
+}
+let persisted = null;
+async function askPersist() {
+ try { if (!navigator.storage || !navigator.storage.persist) return; persisted = await navigator.storage.persisted(); if (!persisted) persisted = await navigator.storage.persist(); } catch (_) {}
+}
+const fmtDate = t => { const d = new Date(t); return d.getDate() + '. ' + MON[d.getMonth()] + ' ' + d.getFullYear(); };
+function backupDue() {
+ const n = Object.keys(entries).length;
+ return !demo && mode !== 'cloud' && n >= 3 && Date.now() - (settings.lastBackup || 0) > 7 * 864e5 && Date.now() > (settings.backupSnooze || 0);
+}
+function storageText() {
+ if (mode === 'cloud') return 'Deine Einträge werden sicher in deinem privaten Bereich gespeichert – nur du kannst sie sehen.';
+ return 'Deine Einträge sind nur auf diesem Gerät gespeichert – nichts wird ins Internet übertragen. ' +
+  (persisted ? 'Der Browser hat dauerhaften Speicher bestätigt. ' : 'Tipp: Leg die App auf den Home-Bildschirm, dann löscht der Browser nichts automatisch. ') +
+  'Letzte Sicherung: ' + (settings.lastBackup ? fmtDate(settings.lastBackup) : 'noch keine') + '.';
+}
+function enqueue(docId, body, done) {
+ if (!cloud || queued.has(docId)) return;
+ queued.add(docId);
+ wq = wq.then(async () => {
+  queued.delete(docId);
+  if (!cloud) return;
+  const b = body(), ref = cloud.coll.doc(docId);
+  const run = () => b ? ref.set(b) : ref.delete();
+  try { await run(); }
+  catch (e) {
+   if (e && e.code === 'unavailable') { await sleep(700 + Math.random() * 900); try { await run(); } catch (e2) { writeFail(e2); } }
+   else writeFail(e);
+  }
+  if (!queued.has(docId) && done) done();
+ });
+}
+function writeFail(e) {
+ if (e && (e.code === 'invalid_argument' || e.code === 'revoked' || e.code === 'not_granted')) {
+  if (unsub) try { unsub(); } catch (_) {}
+  cloud = null; unsub = null; setMode('local');
+  toast('Cloud-Speichern ist hier nicht erlaubt – deine Daten bleiben auf diesem Gerät.');
+ } else if (e && e.code === 'quota_exceeded') toast('Cloud-Speicher ist voll – bitte eine Sicherung herunterladen.');
+ else toast('Cloud-Speichern hat nicht geklappt – lokal ist alles gesichert.');
+}
+function persist(date) {
+ lsSave();
+ if (cloud) { pending.add(date); enqueue('e_' + date, () => entries[date] ? clone(entries[date]) : null, () => pending.delete(date)); }
+}
+function persistSettings() {
+ lsSave();
+ if (cloud) enqueue('settings', () => clone(settings));
+}
+function onSnap(snap) {
+ const remote = {}; let rset = null;
+ for (const d of snap.docs) { const v = d.data(); if (!v) continue; if (d.id === 'settings') rset = v; else if (d.id.startsWith('e_')) remote[d.id.slice(2)] = v; }
+ const auth = !snap.metadata.fromCache;
+ if (!migrated) {
+  for (const k in entries) {
+   if (!remote[k] || (entries[k].updatedAt || 0) > (remote[k].updatedAt || 0)) {
+    remote[k] = entries[k];
+    if (auth) persist(k);
+   }
+  }
+  if (auth) { migrated = true; if (!rset && (settings.name || settings.customTriggers.length)) persistSettings(); }
+ }
+ for (const k of pending) { if (entries[k]) remote[k] = entries[k]; else delete remote[k]; }
+ entries = remote;
+ if (rset && !queued.has('settings')) settings = { ...settings, ...rset };
+ lsSave();
+ if (auth) setMode('cloud');
+ if (view === 'heute' && !dirty && draft) {
+  const e = entries[draft.date];
+  if ((e?.updatedAt || 0) !== (draft.updatedAt || 0)) { loadDraft(draft.date); renderHeute(); }
+ } else if (view === 'kalender') renderKal();
+ else if (view === 'muster' && !demo) renderMuster();
+}
+function setMode(m) {
+ mode = m;
+ const p = $('#pill');
+ p.className = 'pill ' + m;
+ $('#pillt').textContent = { connecting: 'Verbinde …', cloud: 'Sicher gespeichert', local: 'Auf diesem Gerät', slow: 'Offline – lokal gesichert' }[m] || '';
+}
+async function initCaps() {
+ if (!window.claude || typeof window.claude.use !== 'function') { setMode('local'); return; }
+ setMode('connecting');
+ claude.use('sample').then(s => { sample = s || null; if (view === 'export') renderExport(); }).catch(() => {});
+ claude.use('downloads').then(d => { dl = d || null; }).catch(() => {});
+ try {
+  const db = await claude.use('db');
+  const u = db ? await claude.use('user') : null;
+  const id = u ? await u.id() : null;
+  let cw = null; try { cw = u && u.can ? await u.can('data.write') : null; } catch (_) {}
+  if (!db || !id || cw === false) { setMode('local'); return; }
+  cloud = { coll: db.collection('data/users/' + id) };
+  const timer = setTimeout(() => { if (mode !== 'cloud' && cloud) setMode('slow'); }, 10000);
+  unsub = cloud.coll.onSnapshot(snap => { if (!snap.metadata.fromCache) clearTimeout(timer); onSnap(snap); },
+   err => { clearTimeout(timer); cloud = null; unsub = null; setMode('local'); });
+ } catch (e) { setMode('local'); }
+}
+
+/* ---------- kleine Helfer ---------- */
+let toastT;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 3200); }
+const tip = $('#tip');
+function showTip(x, y, text) { tip.textContent = text; tip.classList.add('on'); const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x + 14)) + 'px'; tip.style.top = Math.max(8, y - h - 12) + 'px'; }
+const hideTip = () => tip.classList.remove('on');
+async function copyText(t) {
+ try { await navigator.clipboard.writeText(t); return true; }
+ catch (e) { const ta = D.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0;top:0'; D.body.append(ta); ta.select(); let ok = false; try { ok = D.execCommand('copy'); } catch (_) {} ta.remove(); return ok; }
+}
+const touchDev = matchMedia('(pointer:coarse)').matches;
+async function saveFile(name, data, mime) {
+ if (touchDev && navigator.canShare && navigator.share) {
+  try { const f = new File([data], name, { type: mime }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: name }); return true; } }
+  catch (e) { if (e && e.name === 'AbortError') return false; }
+ }
+ if (dl) {
+  try { await dl.save({ filename: name, data }); toast('Datei ist bereit ♡'); return true; }
+  catch (e) {
+   if (e && e.code === 'declined') return false;
+   if (e && e.code === 'rate_limited') { toast('Kurz warten und nochmal tippen.'); return false; }
+   if (e && e.code === 'host_unavailable') { toast('Speichern geht in dieser App nicht – bitte im Browser öffnen.'); return false; }
+  }
+ }
+ if (window.top === window) {
+  const a = D.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: mime })); a.download = name; D.body.append(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); return true;
+ }
+ const ok = await copyText(data);
+ toast(ok ? 'Download ist hier nicht möglich – Inhalt wurde kopiert.' : 'Download ist hier leider nicht möglich.');
+ return false;
+}
+
+/* ---------- Bilder ---------- */
+const MOODC = ['#b9b3da','#d0b9ec','#f7c4da','#ffc8a6','#ffd76a'];
+function face(l) { const c = (l - 3) * 3.2; return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${MOODC[l - 1]}"/><ellipse cx="12.5" cy="24.5" rx="3.2" ry="2" fill="#ff6f9c" opacity=".35"/><ellipse cx="27.5" cy="24.5" rx="3.2" ry="2" fill="#ff6f9c" opacity=".35"/><circle cx="14" cy="17" r="2.3" fill="#2a1b3d"/><circle cx="26" cy="17" r="2.3" fill="#2a1b3d"/><path d="M14.5 ${24 - c / 3} Q20 ${24 + c} 25.5 ${24 - c / 3}" stroke="#2a1b3d" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`; }
+function battery(l) { return `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="12" width="27" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="33" y="17" width="3" height="6" rx="1.2" fill="currentColor"/><rect x="8" y="15" width="${l * 4.2}" height="10" rx="2.2" fill="${l <= 2 ? '#ff9a6b' : '#8b6cf0'}"/></svg>`; }
+const glass = on => `<svg viewBox="0 0 24 28" width="22" height="26" aria-hidden="true"><path d="M4 3h16l-2 22H6z" fill="${on ? '#8fd0ff' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+const cup = on => `<svg viewBox="0 0 30 26" width="26" height="22" aria-hidden="true"><path d="M3 6h17v8a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7z" fill="${on ? '#c8916b' : 'none'}" stroke="currentColor" stroke-width="1.8"/><path d="M20 9h2.5a3 3 0 0 1 0 6H20" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
+const miniStorm = `<svg viewBox="0 0 70 48" aria-hidden="true"><circle cx="22" cy="22" r="12" fill="var(--m3)"/><circle cx="36" cy="16" r="15" fill="var(--m3)"/><circle cx="50" cy="23" r="11" fill="var(--m3)"/><rect x="12" y="20" width="48" height="14" rx="7" fill="var(--m3)"/><path d="M33 34h8l-4 6h6l-11 9 3-7h-5z" fill="#ffcf4a" stroke="#e8a400" stroke-width="1"/></svg>`;
+const miniSun = `<svg viewBox="0 0 70 48" aria-hidden="true"><circle cx="35" cy="24" r="12" fill="#ffd76a"/><g stroke="#ffc23a" stroke-width="3" stroke-linecap="round"><path d="M35 4v5M35 39v5M15 24h5M50 24h5M21 10l3.5 3.5M45.5 34.5 49 38M21 38l3.5-3.5M45.5 13.5 49 10"/></g><circle cx="31" cy="22" r="1.6" fill="#2a1b3d"/><circle cx="39" cy="22" r="1.6" fill="#2a1b3d"/><path d="M31.5 27q3.5 3 7 0" stroke="#2a1b3d" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
+function mascot(e) {
+ const mood = e.mood ?? 4, en = e.energy ?? 4, ha = e.headache === true, pain = ha ? (e.pain.intensity ?? 5) : 0;
+ const sunny = !ha && (e.headache === false || mood >= 4);
+ const body = pain >= 7 ? 'var(--m3)' : pain > 0 ? 'var(--m2)' : 'var(--m1)';
+ const c = (mood - 3) * 6.5;
+ const eyes = en <= 2
+  ? `<path d="M96 103q7 6 14 0M130 103q7 6 14 0" stroke="#2a1b3d" stroke-width="4.5" fill="none" stroke-linecap="round"/>`
+  : `<ellipse cx="103" cy="101" rx="6" ry="8" fill="#2a1b3d"/><ellipse cx="137" cy="101" rx="6" ry="8" fill="#2a1b3d"/><circle cx="105" cy="97.5" r="2.3" fill="#fff"/><circle cx="139" cy="97.5" r="2.3" fill="#fff"/>`;
+ const n = pain >= 7 ? 3 : pain >= 4 ? 2 : pain > 0 ? 1 : 0;
+ const bolts = [[84, 158], [150, 160], [117, 166]].slice(0, n).map(([x, y]) => `<path d="M${x} ${y}h12l-6 9h8l-16 15 4-11h-7z" fill="#ffcf4a" stroke="#e8a400" stroke-width="1.5" stroke-linejoin="round"/>`).join('');
+ const drops = !ha && mood <= 2 ? [[90, 166], [124, 172], [156, 164]].map(([x, y]) => `<path d="M${x} ${y}q5 7 0 10q-5-3 0-10z" fill="#8fbaff"/>`).join('') : '';
+ const sun = sunny ? `<g transform="translate(186 46)"><g class="rays" stroke="#ffc23a" stroke-width="5" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a => `<path d="M0 -34v-9" transform="rotate(${a})"/>`).join('')}</g><circle r="27" fill="#ffd76a"/></g>` : '';
+ return `<svg viewBox="0 0 240 200" role="img" aria-label="Wölkchen">
+ <defs><clipPath id="mcl"><circle cx="72" cy="114" r="38"/><circle cx="114" cy="84" r="50"/><circle cx="166" cy="96" r="42"/><circle cx="194" cy="126" r="28"/><circle cx="48" cy="134" r="24"/><rect x="48" y="112" width="160" height="46" rx="23"/></clipPath></defs>
+ ${sun}<ellipse cx="124" cy="192" rx="74" ry="6" fill="#2a1b3d" opacity=".08"/>
+ <g clip-path="url(#mcl)"><rect width="240" height="200" fill="${body}"/><ellipse cx="128" cy="166" rx="100" ry="22" fill="#5b3f8a" opacity=".08"/><ellipse cx="92" cy="60" rx="24" ry="10" fill="#fff" opacity=".75" transform="rotate(-18 92 60)"/></g>
+ ${eyes}<ellipse cx="93" cy="119" rx="8" ry="5" fill="#ff6f9c" opacity=".38"/><ellipse cx="147" cy="119" rx="8" ry="5" fill="#ff6f9c" opacity=".38"/>
+ <path d="M108 ${122 - c / 3} Q120 ${122 + c} 132 ${122 - c / 3}" stroke="#2a1b3d" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+ ${bolts}${drops}</svg>`;
+}
+function bubbleText(e) {
+ const n = settings.name ? ', ' + settings.name : '';
+ if (e.headache === true && (e.pain.intensity ?? 0) >= 7) return 'Oh je, das klingt richtig heftig. Ruh dich aus, so gut es geht ♡';
+ if (e.headache === true) return 'Gute Besserung' + n + '! Schön, dass du es festhältst.';
+ if (e.mood != null && e.mood <= 2) return 'Schwere Tage gehören auch dazu. Danke, dass du hinschaust ♡';
+ if (e.headache === false && (e.mood ?? 4) >= 4) return 'Kopf frei und gute Laune – das feiern wir!';
+ if (e.headache === false) return 'Kein Kopfweh heute – wie schön!';
+ if (e.mood != null) return 'Danke' + n + '! Magst du noch erzählen, wie dein Tag war?';
+ return 'Hallo' + n + '! Wie geht’s dir heute?';
+}
+function headSVG(side) {
+ const L = side === 'Links' || side === 'Beidseitig', R = side === 'Rechts' || side === 'Beidseitig';
+ return `<svg class="head" viewBox="0 0 220 210" aria-hidden="true">
+ <ellipse cx="110" cy="203" rx="58" ry="6" fill="#2a1b3d" opacity=".08"/>
+ <rect x="86" y="148" width="48" height="50" rx="16" fill="var(--skin)"/>
+ <ellipse cx="38" cy="112" rx="12" ry="19" fill="var(--skin)"/><ellipse cx="182" cy="112" rx="12" ry="19" fill="var(--skin)"/>
+ <circle cx="110" cy="26" r="22" fill="var(--hair)"/><path d="M96 40q14 8 28 0" stroke="#ff79a6" stroke-width="6" stroke-linecap="round" fill="none"/>
+ <ellipse cx="110" cy="104" rx="72" ry="78" fill="var(--hair)"/>
+ <path d="M66 58q24-26 62-24" stroke="#fff" stroke-opacity=".22" stroke-width="7" fill="none" stroke-linecap="round"/>
+ <path class="half${L ? ' on' : ''}" data-act="side" data-v="Links" d="M110 26 A72 78 0 0 0 110 182 Z"/>
+ <path class="half${R ? ' on' : ''}" data-act="side" data-v="Rechts" d="M110 26 A72 78 0 0 1 110 182 Z"/>
+ ${L ? '<path d="M62 92l10 6-8 6 10 6" stroke="#ffcf4a" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>' : ''}
+ ${R ? '<path d="M158 92l-10 6 8 6-10 6" stroke="#ffcf4a" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>' : ''}
+ <text x="20" y="190" pointer-events="none">links</text><text x="166" y="190" pointer-events="none">rechts</text></svg>`;
+}
+
+/* ---------- Formular-Bausteine ---------- */
+const q = (t, h = '') => `<div class="q"><h3>${t}</h3>${h ? `<p class="hint">${h}</p>` : ''}</div>`;
+const scBtn = (path, v, ico, lab, cur) => `<button type="button" class="sc${cur === v ? ' on' : ''}" data-set="${path}" data-v="${v}" data-t="num" aria-pressed="${cur === v}">${ico}<span>${lab}</span></button>`;
+const seg = (path, opts, cur, t = '') => `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" class="${cur === v ? 'on' : ''}" data-set="${path}" data-v="${esc(String(v))}"${t ? ` data-t="${t}"` : ''} aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
+const yesno = (path, cur, yes = 'Ja', no = 'Nein') => seg(path, [[true, yes], [false, no]], cur, 'bool');
+function chipList(path, base, ck, extras) {
+ const arr = getP(draft, path);
+ const custom = ck ? settings[ck] : [];
+ const opts = [...new Set([...base, ...custom, ...(extras || arr)])];
+ const chips = opts.map(o => {
+  const on = arr.includes(o);
+  const b = `<button type="button" class="chip${on ? ' on' : ''}" data-tog="${path}" data-v="${esc(o)}" aria-pressed="${on}">${esc(o)}</button>`;
+  return ck && custom.includes(o) ? `<span class="chipw">${b}<button type="button" class="x" data-act="del-custom" data-k="${ck}" data-v="${esc(o)}" aria-label="${esc(o)} aus der Auswahl entfernen">×</button></span>` : b;
+ }).join('');
+ const add = ck ? `<div class="addrow"><input type="text" id="add-${ck}" maxlength="40" placeholder="Eigenes hinzufügen …" data-enter="${ck}" data-p="${path}" aria-label="Eigene Option"><button type="button" class="btn ghost sm" data-act="add-custom" data-k="${ck}" data-p="${path}">Hinzufügen</button></div>` : '';
+ return `<div><div class="chips">${chips}</div>${add}</div>`;
+}
+function counter(path, n, max, icon, unit) {
+ const shown = Math.max(max, n || 0);
+ let s = '';
+ for (let i = 1; i <= shown; i++) s += `<button type="button" data-set="${path}" data-v="${i}" data-t="num" aria-label="${i} ${unit}">${icon(i <= (n || 0))}</button>`;
+ return `<div class="counter"><button type="button" class="rnd" data-step="${path}" data-d="-1" aria-label="weniger">−</button><div class="cups">${s}</div><button type="button" class="rnd" data-step="${path}" data-d="1" aria-label="mehr">+</button><span class="cnt">${n == null ? '–' : n + ' ' + unit}</span></div>`;
+}
+
+/* ---------- Schritte ---------- */
+let openGroups = null;
+function freq(path) {
+ const m = new Map();
+ for (const k in entries) { if (k === curDate) continue; (getP(entries[k], path) || []).forEach(v => m.set(v, (m.get(v) || 0) + 1)); }
+ return m;
+}
+const byFreq = (base, path) => { const f = freq(path); return [...base].sort((a, b) => (f.get(b) || 0) - (f.get(a) || 0)); };
+function sleepPicker() {
+ const v = draft.sleepH;
+ return `<div class="hours">${[5,6,7,8,9,10].map(h => `<button type="button" class="hr${v === h ? ' on' : ''}${v != null && v !== h && (Math.floor(v) === h || (h === 5 && v < 5) || (h === 10 && v > 10)) ? ' near' : ''}" data-set="sleepH" data-v="${h}" data-t="num" aria-pressed="${v === h}">${h === 5 ? '≤5' : h === 10 ? '10+' : h}</button>`).join('')}</div>
+ <div class="fine"><button type="button" class="tiny" data-step="sleepH" data-d="-0.5">− ½ Std.</button><output>${v == null ? 'Stunden antippen' : fmt(v, 1).replace(',0', '') + ' Std.'}</output><button type="button" class="tiny" data-step="sleepH" data-d="0.5">+ ½ Std.</button></div>`;
+}
+function timeField(id, label, path, val, disabled) {
+ return `<div class="tf"><label for="${id}">${label}</label><span class="tin"><input id="${id}" type="time" value="${esc(val)}" data-bind="${path}" ${disabled ? 'disabled' : ''}><button type="button" class="now" data-act="now" data-p="${path}" ${disabled ? 'disabled' : ''}>Jetzt</button></span></div>`;
+}
+function stepCheckin() {
+ const e = draft;
+ return `<div class="qb">${q('Wie ist deine Stimmung?')}<div class="scale">${[1,2,3,4,5].map(v => scBtn('mood', v, face(v), MOOD_L[v - 1], e.mood)).join('')}</div></div>
+ <div class="qb">${q('Wie viel Energie hast du?')}<div class="scale">${[1,2,3,4,5].map(v => scBtn('energy', v, battery(v), EN_L[v - 1], e.energy)).join('')}</div></div>
+ <div class="qb">${q('Wie gestresst warst du?')}<div class="scale">${[1,2,3,4,5].map(v => scBtn('stress', v, `<span class="num">${v}</span>`, ST_L[v - 1], e.stress)).join('')}</div></div>
+ <div class="qb">${q('Wie lange hast du geschlafen?')}${sleepPicker()}</div>
+ <div class="qb">${q('Hast du heute deine Periode?')}${yesno('period', e.period)}</div>`;
+}
+function stepKopf() {
+ const e = draft, p = e.pain;
+ let s = `<div class="qb">${q('Hattest du heute Kopfschmerzen?')}
+ <div class="big"><button type="button" class="bigbtn${e.headache === true ? ' on' : ''}" data-set="headache" data-v="true" data-t="bool" aria-pressed="${e.headache === true}">${miniStorm}Ja, leider</button>
+ <button type="button" class="bigbtn free${e.headache === false ? ' on' : ''}" data-set="headache" data-v="false" data-t="bool" aria-pressed="${e.headache === false}">${miniSun}Nein, Kopf frei</button></div></div>`;
+ if (e.headache === false) s += `<p class="note">Wie schön! Auch schmerzfreie Tage sind wichtig – sie machen Muster erst sichtbar. Du kannst jetzt auf „Fertig“ tippen oder unter „Extras“ noch mehr erzählen.</p>`;
+ if (e.headache === true) {
+  const h = durH(p);
+  s += `<div class="qb">${q('Wie stark?', p.intensity ? `${p.intensity} von 10 · ${painLabel(p.intensity)}` : '1 = kaum spürbar · 10 = unerträglich')}
+  <div class="pgrid">${[1,2,3,4,5,6,7,8,9,10].map(i => `<button type="button" class="pb${i >= 6 ? ' hi' : ''}${p.intensity === i ? ' on' : ''}" style="--c:${pc(i)}" data-set="pain.intensity" data-v="${i}" data-t="num" aria-pressed="${p.intensity === i}" aria-label="Stärke ${i}">${i}</button>`).join('')}</div></div>
+  <div class="qb">${q('Wo sitzt der Schmerz?', 'Tippe auf eine oder beide Kopfhälften (Ansicht von hinten).')}
+  <div class="headwrap">${headSVG(p.side)}<div class="seg col" role="group">${SIDES.map(v => `<button type="button" class="${p.side === v ? 'on' : ''}" data-set="pain.side" data-v="${v}" aria-pressed="${p.side === v}">${v}</button>`).join('')}</div></div></div>
+  <div class="qb">${q('Wann?')}<div class="times">${timeField('t-start', 'Beginn', 'pain.start', p.start)}${timeField('t-end', 'Ende', 'pain.end', p.end, p.ongoing)}</div>
+  <label class="check"><input type="checkbox" data-bind="pain.ongoing" ${p.ongoing ? 'checked' : ''}> Hält noch an</label><p class="dur" id="dur">${h != null ? 'Dauer: ' + durText(h) : ''}</p></div>
+  <div class="qb">${q('Wie fühlt er sich an?')}${chipList('pain.quality', QUALITY)}</div>
+  <div class="qb">${q('Hattest du eine Aura?', 'Z. B. Flimmern, Zickzacklinien oder Kribbeln – meist vor den Kopfschmerzen.')}${yesno('pain.aura', p.aura)}${p.aura ? `<div style="margin-top:12px">${chipList('pain.auraTypes', AURA)}</div>` : ''}</div>
+  <div class="qb">${q('Hattest du Begleitsymptome?')}${yesno('pain.hasSymptoms', p.hasSymptoms)}${p.hasSymptoms ? `<div style="margin-top:12px">${chipList('pain.symptoms', byFreq(SYMPTOMS, 'pain.symptoms'), 'customSymptoms')}</div>` : ''}</div>`;
+ }
+ if (e.headache === true || e.meds.length) s += `<div class="qb">${stepMedis()}</div>`;
+ return s;
+}
+function stepMedis() {
+ const e = draft;
+ const others = [...new Set(Object.keys(entries).filter(k => k !== curDate).sort().reverse().flatMap(k => (entries[k].meds || []).filter(m => m.kind === 'Andere' && m.detail.trim()).map(m => m.detail.trim())))].slice(0, 4);
+ let s = q('Medikamente', 'Was hast du gegen die Schmerzen genommen? Dosis wird vom letzten Mal übernommen.');
+ s += `<div class="chips" style="margin-top:12px">${MEDS.map(([k]) => { const on = e.meds.some(m => m.kind === k); return `<button type="button" class="chip${on ? ' on' : ''}" data-act="med-toggle" data-k="${k}" aria-pressed="${on}">${k}</button>`; }).join('')}
+ ${others.map(o => `<button type="button" class="chip" data-act="med-add" data-v="${esc(o)}">+ ${esc(o)}</button>`).join('')}<button type="button" class="chip" data-act="med-other">+ Anderes</button></div>`;
+ s += e.meds.map((m, i) => {
+  const ph = (MEDS.find(x => x[0] === m.kind) || [0, 'Name und Dosis, z. B. Paracetamol 500 mg'])[1];
+  return `<div class="med" style="margin-top:12px"><header><b>${esc(m.kind === 'Andere' ? (m.detail || 'Anderes Medikament') : m.kind)}</b><span><button type="button" class="tiny" data-act="med-dup" data-i="${i}">+ nochmal</button><button type="button" class="tiny" data-act="med-del" data-i="${i}" aria-label="Entfernen">✕</button></span></header>
+  <div class="row2"><div class="tf"><label for="md-${i}">${m.kind === 'Andere' ? 'Name & Dosis' : 'Präparat / Dosis'}</label><input id="md-${i}" type="text" maxlength="60" value="${esc(m.detail)}" placeholder="${esc(ph)}" data-bind="meds.${i}.detail"></div>
+  ${timeField('mt-' + i, 'Uhrzeit', `meds.${i}.time`, m.time)}</div>
+  <div><p class="sub2">Wie gut hat es geholfen? <span style="font-weight:600">(gern später nachtragen)</span></p><div class="eff">${EFF.map((l, v) => `<button type="button" class="${m.effect === v ? 'on' : ''}" data-set="meds.${i}.effect" data-v="${v}" data-t="num" aria-pressed="${m.effect === v}"><b>${v}</b>${l}</button>`).join('')}</div></div></div>`;
+ }).join('');
+ return s;
+}
+function triggerBlock() {
+ const f = freq('triggers');
+ const top = [...f.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0]).filter(t => ALL_TRIG.has(t) || settings.customTriggers.includes(t)).slice(0, 8);
+ if (openGroups === null) openGroups = new Set(top.length ? [] : [TRIGGERS[0][0]]);
+ let s = top.length ? `<h4 class="grp">Deine häufigsten</h4>${chipList('triggers', top, null, [])}` : '';
+ s += TRIGGERS.map(([g, list]) => { const n = draft.triggers.filter(t => list.includes(t)).length;
+  return `<details class="grpd" data-g="${esc(g)}" ${openGroups.has(g) ? 'open' : ''}><summary>${g}${n ? `<span class="badge">${n}</span>` : ''}</summary>${chipList('triggers', list, null, [])}</details>`; }).join('');
+ s += `<h4 class="grp">Eigene</h4>${chipList('triggers', [], 'customTriggers', draft.triggers.filter(t => !ALL_TRIG.has(t)))}`;
+ return s;
+}
+function stepExtras() {
+ const e = draft;
+ let s = `<p class="note">Alles hier ist freiwillig – aber je öfter du es ausfüllst, desto besser erkennt Wölkchen Muster.</p>
+ <div class="qb">${q('Mögliche Auslöser & Besonderheiten', 'Bitte auch an schmerzfreien Tagen – nur so lässt sich vergleichen.')}<div class="trig">${triggerBlock()}</div></div>
+ <div class="qb">${q('Was fühlst du sonst noch?')}${chipList('feelings', byFreq(FEELINGS, 'feelings'), 'customFeelings')}</div>
+ <div class="qb">${q('Wie gut hast du geschlafen?')}<div class="scale">${[1,2,3,4,5].map(v => scBtn('sleepQ', v, `<span class="num">${v}</span>`, SQ_L[v - 1], e.sleepQ)).join('')}</div></div>
+ <div class="qb">${q('Wie viel hast du getrunken?', 'Wasser oder Tee, 1 Glas ≈ 250 ml')}${counter('water', e.water, 8, glass, 'Gläser')}</div>
+ <div class="qb">${q('Koffein', 'Tassen Kaffee, Schwarztee, Mate oder Energydrinks')}${counter('caffeine', e.caffeine, 5, cup, 'Tassen')}</div>
+ <div class="qb">${q('Hast du regelmäßig gegessen?')}${seg('meals', [['Regelmäßig', 'Ja'], ['Mahlzeit ausgelassen', 'Mahlzeit ausgelassen']], e.meals)}</div>
+ <div class="qb">${q('Hast du dich bewegt?')}${yesno('activity', e.activity)}</div>
+ <div class="qb">${q('Tagebuch', 'Was war heute los? Was hat dir gutgetan?')}<textarea rows="4" maxlength="2000" data-bind="note" placeholder="Ein paar Worte reichen …">${esc(e.note)}</textarea></div>`;
+ if (entries[curDate]) s += `<div><button type="button" class="tiny danger" data-act="del-entry">Eintrag für diesen Tag löschen</button></div>`;
+ return s;
+}
+const STEPS = [
+ { label: 'Check-in', done: e => e.mood != null || e.stress != null || e.sleepH != null || e.period != null, render: () => stepCheckin() },
+ { label: 'Kopf', done: e => e.headache != null, render: () => stepKopf() },
+ { label: 'Extras', done: e => e.triggers.length > 0 || e.feelings.length > 0 || e.water != null || !!(e.note || '').trim(), render: () => stepExtras() }
+];
+
+/* ---------- Heute ---------- */
+function loadDraft(date) { draft = normalize(entries[date] ? clone(entries[date]) : null, date); dirty = false; openGroups = null; }
+function touch() { dirty = true; clearTimeout(saveT); saveT = setTimeout(flush, 600); updateLive(); }
+function flush() {
+ clearTimeout(saveT);
+ if (!dirty || !draft) return;
+ dirty = false;
+ const d = draft.date;
+ if (meaningful(draft)) { draft.updatedAt = Date.now(); entries[d] = clone(draft); }
+ else if (entries[d]) delete entries[d];
+ else return;
+ persist(d);
+ if (persisted === null) { persisted = false; askPersist(); }
+ const sv = $('#saved'); if (sv) sv.innerHTML = '<b>✓</b> Gespeichert – du kannst alles noch ändern.';
+}
+function streak() {
+ let k = today(), n = 0;
+ if (!entries[k]) k = addDays(k, -1);
+ while (entries[k]) { n++; k = addDays(k, -1); }
+ return n;
+}
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isStandalone = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+function installCard() {
+ if (window.claude || !isIOS || isStandalone() || location.protocol !== 'https:' || settings.installHidden) return '';
+ return `<div class="card bk" id="inst"><h3 style="font-size:18px">Leg mich auf deinen Home-Bildschirm ♡</h3><p class="hint">Tippe in Safari auf <b>Teilen</b> (Quadrat mit Pfeil nach oben) → <b>Zum Home-Bildschirm</b> → <b>Hinzufügen</b>. Öffne Wolkenlos danach nur noch über das Icon: Die App dort hat ihren eigenen Speicher, und nur dort bleiben deine Einträge dauerhaft.</p><button type="button" class="tiny" data-act="inst-hide" style="justify-self:start;padding:0">Schon erledigt</button></div>`;
+}
+function nameCard() {
+ return `<div class="card namecard"><h3>Hallo! Ich bin Wölkchen ♡</h3><p class="hint">Ich frage dich ab jetzt jeden Tag, wie es dir geht – mit und ohne Kopfweh. Wie darf ich dich nennen?</p>
+ <div class="addrow"><input type="text" id="nm" maxlength="40" placeholder="Dein Name" data-enter="name"><button type="button" class="btn rose sm" data-act="save-name">Los geht’s</button></div>
+ <button type="button" class="tiny" data-act="skip-name" style="justify-self:start">Überspringen</button></div>`;
+}
+function renderHeute() {
+ const t = today(), isT = curDate === t;
+ $('#v-heute').innerHTML = `${installCard()}${!settings.name && !settings.askedName ? nameCard() : ''}
+ <div class="datebar"><button type="button" class="rnd" data-act="day" data-d="-1" aria-label="Vorheriger Tag">‹</button>
+ <div class="dt"><h1>${isT ? 'Heute' : esc(dayLabel(curDate))}</h1><p>${isT ? esc(dayLabel(curDate)) : `<button type="button" class="tiny" data-act="to-today" style="padding:0;min-height:30px">Zurück zu heute</button>`}</p></div>
+ <button type="button" class="rnd" data-act="day" data-d="1" ${isT ? 'disabled' : ''} aria-label="Nächster Tag">›</button></div>
+ <section class="hero"><div class="mascot" id="mascot">${mascot(draft)}</div><div><p class="bubble" id="bubble">${esc(bubbleText(draft))}</p>
+ <p class="saved" id="saved">${entries[curDate] ? '<b>✓</b> Schon eingetragen – du kannst alles noch ändern.' : 'Noch nichts eingetragen. Alles wird automatisch gespeichert.'}</p></div></section>
+ ${backupDue() ? `<div class="card bk" id="bk"><div><h3 style="font-size:18px">Zeit für eine Sicherung ♡</h3><p class="hint">Deine ${Object.keys(entries).length} Einträge liegen nur auf diesem Handy. Ein Tipp – und du legst eine Kopie z. B. in „Dateien“, iCloud oder Google Drive ab.</p></div><div class="btns"><button type="button" class="btn rose sm" data-act="dl-backup">Jetzt sichern</button><button type="button" class="tiny" data-act="bk-later">Später</button></div></div>` : ''}
+ <nav class="steps" id="steps" aria-label="Schritte"></nav>
+ <div class="card stepcard" id="stepcard"></div>
+ <div class="stepnav" id="stepnav"></div>`;
+ renderStepArea();
+}
+function renderStepArea(scroll) {
+ $('#steps').innerHTML = STEPS.map((s, i) => `<button type="button" class="stp${i === step ? ' on' : ''}${s.done(draft) ? ' done' : ''}" data-go="${i}" aria-current="${i === step}"><i></i>${s.label}</button>`).join('');
+ $('#stepcard').innerHTML = STEPS[step].render();
+ const last = step === STEPS.length - 1;
+ $('#stepnav').innerHTML = (step > 0 ? `<button type="button" class="btn ghost icon" data-go="${step - 1}" aria-label="Zurück">‹</button>` : '') + '<span class="sp"></span>' +
+  (last ? `<button type="button" class="btn rose" data-act="finish">Fertig ♡</button>` : `<button type="button" class="btn ghost" data-act="finish">Fertig</button><button type="button" class="btn" data-go="${step + 1}">Weiter ›</button>`);
+ if (scroll) { const st = $('#steps'); if (st.getBoundingClientRect().top < 60) st.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+function updateLive() {
+ const m = $('#mascot'); if (m) m.innerHTML = mascot(draft);
+ const b = $('#bubble'); if (b) b.textContent = bubbleText(draft);
+ $$('#steps .stp').forEach((el, i) => el.classList.toggle('done', !!STEPS[i].done(draft)));
+ const du = $('#dur'); if (du) { const h = durH(draft.pain); du.textContent = h != null ? 'Dauer: ' + durText(h) : ''; }
+}
+function showDone() {
+ const s = streak();
+ $('#doneMascot').innerHTML = mascot(draft);
+ $('#doneTxt').textContent = (settings.name ? 'Danke, ' + settings.name + '! ' : 'Danke! ') + 'Schön, dass du auf dich achtest. ' + (s > 1 ? `Du hast jetzt ${s} Tage in Folge eingetragen.` : 'Bis morgen ♡');
+ const sh = $('#doneSheet'); $$('.heart', sh).forEach(h => h.remove());
+ for (let i = 0; i < 14; i++) {
+  const h = D.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  h.setAttribute('viewBox', '0 0 24 24'); h.setAttribute('class', 'heart');
+  h.innerHTML = `<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${['#ff79a6','#ffb48f','#a993ff','#ffd76a'][i % 4]}"/>`;
+  h.style.left = (5 + Math.random() * 85) + '%'; h.style.animationDelay = (Math.random() * 0.9) + 's';
+  sh.append(h);
+ }
+ $('#done').hidden = false;
+}
+
+/* ---------- Kalender ---------- */
+function renderKal() {
+ const data = getData(), t = today();
+ const [y, m] = calMonth.split('-').map(Number);
+ const off = (new Date(y, m - 1, 1).getDay() + 6) % 7, n = new Date(y, m, 0).getDate();
+ let cells = ['Mo','Di','Mi','Do','Fr','Sa','So'].map(d => `<div class="wd">${d}</div>`).join('') + '<span></span>'.repeat(off);
+ let ha = 0, rec = 0, ints = [], medD = 0;
+ for (let d = 1; d <= n; d++) {
+  const k = y + '-' + pad(m) + '-' + pad(d), e = data[k];
+  const cls = ['day']; let style = '', tipT = dayLabel(k);
+  if (e) {
+   rec++;
+   if (e.headache === true) { ha++; const i = e.pain?.intensity; if (i != null) ints.push(i); cls.push('ha'); style = `--c:${pc(i)}`; if ((i ?? 5) >= 6) cls.push('hi'); tipT += `\nKopfweh, Stärke ${i ?? '?'}`; if (e.pain?.side) tipT += ' · ' + e.pain.side; }
+   else if (e.headache === false) { cls.push('free'); tipT += '\nSchmerzfrei'; }
+   if (e.mood != null) tipT += `\nStimmung: ${MOOD_L[e.mood - 1]}`;
+   if ((e.meds || []).length) { medD++; tipT += '\n' + e.meds.map(medName).join(', '); }
+  } else tipT += '\nNoch kein Eintrag';
+  if (k === t) cls.push('today');
+  const mk = e ? [((e.meds || []).length ? '<i class="mk m1"></i>' : ''), (e.headache && e.pain?.aura ? '<i class="mk m2"></i>' : ''), (e.period ? '<i class="mk m3"></i>' : '')].join('') : '';
+  cells += `<button type="button" class="${cls.join(' ')}" style="${style}" data-act="open-day" data-d="${k}" data-tip="${esc(tipT)}" ${k > t ? 'disabled' : ''} aria-label="${esc(tipT.replace(/\n/g, ', '))}">${d}${mk ? `<span class="mks">${mk}</span>` : ''}</button>`;
+ }
+ const canNext = calMonth < t.slice(0, 7);
+ $('#v-kalender').innerHTML = `${demo ? demoBanner() : ''}
+ <div class="calhead"><button type="button" class="rnd" data-act="month" data-d="-1" aria-label="Vorheriger Monat">‹</button><h1>${MON[m - 1]} ${y}</h1><button type="button" class="rnd" data-act="month" data-d="1" ${canNext ? '' : 'disabled'} aria-label="Nächster Monat">›</button></div>
+ <div class="kpis"><div class="kpi key"><div class="l">Kopfwehtage</div><div class="v">${ha}</div></div><div class="kpi"><div class="l">Ø Stärke</div><div class="v">${fmt(avg(ints))}</div></div><div class="kpi"><div class="l">Tage mit Medikamenten</div><div class="v">${medD}</div></div><div class="kpi"><div class="l">Eingetragen</div><div class="v">${rec}<small> / ${n}</small></div></div></div>
+ <div class="card"><div class="cal">${cells}</div>
+ <div class="legend"><span><i class="ramp"></i>Kopfweh leicht → stark</span><span><i style="background:var(--lav-soft);border:1px solid var(--line)"></i>schmerzfrei</span><span><i class="dot" style="background:var(--lav)"></i>Medikament</span><span><i class="dot" style="background:var(--peach)"></i>Aura</span><span><i class="dot" style="background:var(--rose)"></i>Periode</span></div>
+ <p class="hint" style="margin-top:10px">Tippe auf einen Tag, um ihn nachzutragen oder zu ändern.</p></div>`;
+}
+
+/* ---------- Analyse ---------- */
+function bounds(data) {
+ const to = today(), ks = Object.keys(data).sort(), first = ks[0] && ks[0] < to ? ks[0] : addDays(to, -29);
+ if (range === 'all') return [first, to];
+ const from = addDays(to, -(+range - 1));
+ return [range === '365' && first > from ? first : from, to];
+}
+function factors(data, keys) {
+ const F = new Map(); const base = { n: 0, hit: 0 };
+ for (const k of keys) {
+  const e = data[k]; const o = e.headache === true || data[addDays(k, 1)]?.headache === true;
+  base.n++; if (o) base.hit++;
+  const fs = new Set(e.triggers || []);
+  (e.feelings || []).forEach(f => fs.add('Gefühl: ' + f));
+  if (e.sleepH != null && e.sleepH < 6) fs.add('Weniger als 6 Std. Schlaf');
+  if (e.stress != null && e.stress >= 4) fs.add('Hoher Stress (4–5)');
+  if (e.mood != null && e.mood <= 2) fs.add('Gedrückte Stimmung (1–2)');
+  if (e.water != null && e.water < 4) fs.add('Weniger als 4 Gläser getrunken');
+  if (e.caffeine != null && e.caffeine >= 4) fs.add('4+ Tassen Koffein');
+  if (e.meals === 'Mahlzeit ausgelassen') fs.add('Mahlzeit ausgelassen');
+  if (e.activity === false) fs.add('Keine Bewegung');
+  if (e.period === true) fs.add('Periode');
+  for (const f of fs) { const r = F.get(f) || { n: 0, hit: 0 }; r.n++; if (o) r.hit++; F.set(f, r); }
+ }
+ base.rate = base.n ? base.hit / base.n : null;
+ const list = [...F].map(([name, r]) => ({ name, ...r, rate: r.hit / r.n })).filter(r => r.n >= 2).sort((a, b) => b.rate - a.rate || b.n - a.n).slice(0, 12);
+ return { base, list };
+}
+function analyze(data, from, to) {
+ const days = []; for (let k = from; k <= to; k = addDays(k, 1)) days.push(k);
+ const E = k => data[k];
+ const rec = days.filter(k => data[k]);
+ const ha = rec.filter(k => E(k).headache === true);
+ const known = rec.filter(k => E(k).headache != null);
+ const ints = ha.map(k => E(k).pain?.intensity).filter(v => v != null);
+ const durs = ha.map(k => durH(E(k).pain)).filter(v => v != null);
+ const cnt = (fn, keys) => { const m = new Map(); keys.forEach(k => (fn(E(k)) || []).forEach(s => m.set(s, (m.get(s) || 0) + 1))); return [...m].sort((a, b) => b[1] - a[1]); };
+ const medMap = new Map();
+ rec.forEach(k => (E(k).meds || []).forEach(m => { const nm = medName(m); const r = medMap.get(nm) || { name: nm, n: 0, d: new Set(), eff: [], details: new Set() }; r.n++; r.d.add(k); if (m.effect != null) r.eff.push(m.effect); if (m.detail && m.kind !== 'Andere') r.details.add(m.detail); medMap.set(nm, r); }));
+ const meds = [...medMap.values()].map(r => ({ name: r.name, n: r.n, days: r.d.size, eff: r.eff, avgEff: avg(r.eff), details: [...r.details] })).sort((a, b) => b.n - a.n);
+ const prevCmp = METRICS.map(([f, label, min, max]) => { const A = [], B = []; known.forEach(k => { const p = data[addDays(k, -1)]; if (!p || p[f] == null) return; (E(k).headache ? A : B).push(p[f]); }); return { f, label, min, max, a: avg(A), b: avg(B), na: A.length, nb: B.length }; });
+ const perDays = rec.filter(k => E(k).period === true);
+ let cycle = null;
+ if (perDays.length) { const starts = perDays.filter(k => data[addDays(k, -1)]?.period !== true); const near = ha.filter(k => starts.some(s => { const df = dayDiff(k, s); return df >= -2 && df <= 3; })).length; cycle = { starts: starts.length, near, of: ha.length }; }
+ return {
+  from, to, days, rec, ha, known, ints, durs,
+  aura: ha.filter(k => E(k).pain?.aura === true).length,
+  medDays: rec.filter(k => (E(k).meds || []).length).length,
+  tripDays: rec.filter(k => (E(k).meds || []).some(m => m.kind === 'Triptan')).length,
+  anaDays: rec.filter(k => (E(k).meds || []).some(m => m.kind !== 'Triptan')).length,
+  avgInt: avg(ints), avgDur: avg(durs),
+  avgMood: avg(rec.map(k => E(k).mood).filter(v => v != null)),
+  avgSleep: avg(rec.map(k => E(k).sleepH).filter(v => v != null)),
+  symptoms: cnt(e => e.pain?.hasSymptoms === false ? [] : e.pain?.symptoms, ha),
+  qualities: cnt(e => e.pain?.quality, ha),
+  auraTypes: cnt(e => e.pain?.aura ? e.pain.auraTypes : [], ha),
+  triggersHa: cnt(e => e.triggers, ha),
+  meds, prevCmp, cycle,
+  sides: SIDES.map(s => [s, ha.filter(k => E(k).pain?.side === s).length]),
+  wd: [1,2,3,4,5,6,0].map(d => { const r = known.filter(k => parseKey(k).getDay() === d); return { d, n: r.length, h: r.filter(k => E(k).headache).length }; }),
+  blocks: [['Nacht (0–6 Uhr)', 0, 6], ['Vormittag (6–12 Uhr)', 6, 12], ['Nachmittag (12–18 Uhr)', 12, 18], ['Abend (18–24 Uhr)', 18, 24]].map(([l, a, b]) => [l, ha.filter(k => { const s = E(k).pain?.start; if (!s) return false; const h = +s.slice(0, 2); return h >= a && h < b; }).length]),
+  fac: factors(data, known)
+ };
+}
+function insights(A) {
+ const out = [], g = f => A.prevCmp.find(x => x.f === f), ok = m => m.na >= 3 && m.nb >= 3;
+ const s = g('sleepH'); if (ok(s) && s.b - s.a >= 0.75) out.push(`Vor Kopfwehtagen hast du im Schnitt ${fmt(s.a)} Std. geschlafen – vor schmerzfreien Tagen ${fmt(s.b)} Std.`);
+ const st = g('stress'); if (ok(st) && st.a - st.b >= 0.5) out.push(`Am Tag vor Kopfschmerzen war dein Stress höher (Ø ${fmt(st.a)} statt ${fmt(st.b)} von 5).`);
+ const mo = g('mood'); if (ok(mo) && mo.b - mo.a >= 0.5) out.push(`Deine Stimmung war am Tag vor Kopfschmerzen gedrückter (Ø ${fmt(mo.a)} statt ${fmt(mo.b)} von 5).`);
+ const w = g('water'); if (ok(w) && w.b - w.a >= 1) out.push(`Vor Kopfwehtagen hast du weniger getrunken (Ø ${fmt(w.a)} statt ${fmt(w.b)} Gläser).`);
+ const tops = A.fac.list.filter(f => f.n >= 3 && f.rate - (A.fac.base.rate || 0) >= 0.2).slice(0, 2);
+ tops.forEach(t => out.push(`Wenn „${t.name}“ eingetragen war, folgte an ${t.hit} von ${t.n} Tagen am selben oder nächsten Tag Kopfweh (sonst ${pct(A.fac.base.rate)}).`));
+ if (A.cycle && A.cycle.of >= 3 && A.cycle.near / A.cycle.of >= 0.4) out.push(`${A.cycle.near} von ${A.cycle.of} Kopfwehtagen lagen rund um den Periodenbeginn – ein Hinweis auf zyklusabhängige Migräne und ein gutes Thema für die Ärztin.`);
+ const best = A.meds.filter(m => m.eff.length >= 2).sort((a, b) => b.avgEff - a.avgEff)[0];
+ if (best && best.avgEff >= 1.5) out.push(`${best.name} hat dir bisher am besten geholfen (Ø Wirkung ${fmt(best.avgEff)} von 3).`);
+ const baseR = A.known.length ? A.ha.length / A.known.length : 0;
+ const wd = [...A.wd].filter(x => x.n >= 3).sort((a, b) => b.h / b.n - a.h / a.n)[0];
+ if (wd && wd.h >= 2 && wd.h / wd.n >= baseR + 0.2) out.push(`${WDL[wd.d]}e fallen auf: an ${wd.h} von ${wd.n} ${WDL[wd.d]}en hattest du Kopfweh.`);
+ return out;
+}
+
+/* ---------- Diagramme ---------- */
+function resetObservers() { observers.forEach(o => o.disconnect()); observers = []; }
+function roundTop(x, y, w, h, r) { r = Math.min(r, w / 2, h); return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`; }
+function tsChart(el, o) {
+ const svg = el.querySelector('svg');
+ const draw = () => {
+  const W = el.clientWidth, H = el.clientHeight; if (!W || !H) return;
+  const m = { l: 30, r: 8, t: 10, b: 26 }, iw = W - m.l - m.r, ih = H - m.t - m.b, n = o.n, cw = iw / n;
+  const X = i => m.l + (i + 0.5) * cw, Y = v => m.t + ih - (v - o.min) / (o.max - o.min) * ih;
+  let s = '';
+  if (o.bands) o.bands.forEach((b, i) => { if (b) s += `<rect x="${m.l + i * cw}" y="${m.t}" width="${cw}" height="${ih}" style="fill:var(--rose);opacity:.13"/>`; });
+  o.ticks.forEach(t => { s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--line)"/><text class="ax" x="${m.l - 7}" y="${Y(t) + 4}" text-anchor="end">${t}</text>`; });
+  const every = Math.max(1, Math.ceil(n / (W < 520 ? 4 : 7)));
+  for (let i = 0; i < n; i += every) s += `<text class="ax" x="${X(i)}" y="${H - 7}" text-anchor="middle">${esc(o.xl(i))}</text>`;
+  if (o.kind === 'bar') {
+   const bw = Math.max(2, Math.min(22, cw - 2));
+   o.vals.forEach((v, i) => {
+    if (v == null) return;
+    if (v === 0) { if (o.zeroDot) s += `<circle cx="${X(i)}" cy="${m.t + ih - 3}" r="${Math.min(3, bw / 2)}" style="fill:var(--lav);opacity:.7"/>`; return; }
+    const top = Y(v); s += `<path d="${roundTop(X(i) - bw / 2, top, bw, m.t + ih - top, 4)}" style="fill:${o.color(v)}"/>`;
+   });
+  } else {
+   o.series.forEach(se => {
+    let d = '', run = false;
+    se.vals.forEach((v, i) => { if (v == null) { run = false; return; } d += (run ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1); run = true; });
+    s += `<path d="${d}" style="fill:none;stroke:${se.color};stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/>`;
+    se.vals.forEach((v, i) => { if (v == null) return; const iso = se.vals[i - 1] == null && se.vals[i + 1] == null; if (iso || n <= 40) s += `<circle cx="${X(i)}" cy="${Y(v)}" r="${n <= 40 ? 3 : 2.5}" style="fill:${se.color};stroke:var(--card);stroke-width:1.5"/>`; });
+   });
+  }
+  s += `<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t + ih}" style="stroke:var(--ink2);stroke-width:1;opacity:0"/>`;
+  svg.innerHTML = s;
+  const xh = svg.querySelector('.xh');
+  svg.onpointermove = ev => {
+   const r = svg.getBoundingClientRect(), i = Math.floor((ev.clientX - r.left - m.l) / cw);
+   if (i < 0 || i >= n) { xh.style.opacity = 0; hideTip(); return; }
+   xh.setAttribute('x1', X(i)); xh.setAttribute('x2', X(i)); xh.style.opacity = .5;
+   showTip(ev.clientX, ev.clientY, o.tip(i));
+  };
+  svg.onpointerleave = () => { xh.style.opacity = 0; hideTip(); };
+ };
+ const ro = new ResizeObserver(draw); ro.observe(el); observers.push(ro);
+}
+function rows(items) {
+ return `<div class="rows">${items.map(it => `<div class="row" data-tip="${esc(it.tip || '')}"><span class="rl">${esc(it.label)}</span><span class="rt"><i style="width:${Math.max(0, Math.min(100, it.w * 100)).toFixed(1)}%;background:${it.color || 'var(--rose)'}"></i>${it.base != null ? `<b class="base" style="left:${(it.base * 100).toFixed(1)}%"></b>` : ''}</span><span class="rv">${esc(it.text)}</span></div>`).join('')}</div>`;
+}
+function weekKey(k) { const d = parseKey(k); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return keyOf(d); }
+function demoBanner() { return `<div class="banner"><span>Du siehst gerade Beispieldaten – nichts davon wird gespeichert.</span><button type="button" class="btn sm" data-act="demo-off">Beenden</button></div>`; }
+function rangeSeg() { return `<div class="seg" role="group" aria-label="Zeitraum">${[['30','30 Tage'],['90','90 Tage'],['365','12 Monate'],['all','Alles']].map(([v, l]) => `<button type="button" class="${range === v ? 'on' : ''}" data-act="range" data-v="${v}" aria-pressed="${range === v}">${l}</button>`).join('')}</div>`; }
+
+/* ---------- Muster ---------- */
+function renderMuster() {
+ resetObservers();
+ const data = getData(), [from, to] = bounds(data), A = analyze(data, from, to);
+ const box = $('#v-muster');
+ const rl = { '30': 'in den letzten 30 Tagen', '90': 'in den letzten 90 Tagen', '365': 'in den letzten 12 Monaten', all: 'insgesamt' }[range];
+ if (A.rec.length < 3) {
+  box.innerHTML = `${demo ? demoBanner() : ''}<div class="dhead"><div class="t"><h1>Deine Muster</h1></div>${rangeSeg()}</div>
+  <div class="card empty">${mascot({ ...blank(''), mood: 4 })}<h3>Noch zu wenig Einträge für Muster</h3><p class="lead">Trag ein paar Tage ein – nach etwa zwei Wochen wird es richtig spannend. Bis dahin kannst du dir ansehen, wie es mit Daten aussieht.</p><button type="button" class="btn rose" data-act="demo">Mit Beispieldaten ausprobieren</button></div>`;
+  return;
+ }
+ const len = A.days.length, prevA = range === 'all' ? null : analyze(data, addDays(from, -len), addDays(from, -1));
+ const delta = prevA && prevA.rec.length >= 3 ? A.ha.length - prevA.ha.length : null;
+ const dTxt = delta == null ? 'Kein Vergleichszeitraum' : delta === 0 ? 'gleich viele wie im Zeitraum davor' : delta < 0 ? `${-delta} weniger als im Zeitraum davor` : `${delta} mehr als im Zeitraum davor`;
+ const last30 = analyze(data, addDays(to, -29), to);
+ const overuse = last30.tripDays >= 10 || last30.medDays >= 15;
+ const ins = insights(A);
+ const weekly = len > 92, smooth = !weekly && len > 35;
+ // Kacheln
+ let html = `${demo ? demoBanner() : ''}<div class="dhead"><div class="t"><h1>${A.ha.length} Kopfwehtag${A.ha.length === 1 ? '' : 'e'} ${rl}</h1><p class="lead" style="margin-top:6px">${esc(dTxt)} · ${A.rec.length} Tage eingetragen</p></div>${rangeSeg()}</div>
+ <div class="kpis">
+  <div class="kpi key"><div class="l">Kopfwehtage</div><div class="v">${A.ha.length}<small> / ${A.known.length}</small></div><div class="d">${A.aura ? `davon ${A.aura} mit Aura` : 'keine mit Aura'}</div></div>
+  <div class="kpi"><div class="l">Ø Stärke</div><div class="v">${fmt(A.avgInt)}<small> / 10</small></div><div class="d">${A.ints.length ? 'höchste: ' + Math.max(...A.ints) : '–'}</div></div>
+  <div class="kpi"><div class="l">Ø Dauer</div><div class="v">${A.avgDur == null ? '–' : fmt(A.avgDur)}<small> Std.</small></div><div class="d">${A.durs.length ? `aus ${A.durs.length} Angaben` : 'Beginn & Ende eintragen'}</div></div>
+  <div class="kpi"><div class="l">Tage mit Akut-Medis</div><div class="v">${A.medDays}</div><div class="d">davon ${A.tripDays} mit Triptan</div></div>
+  <div class="kpi"><div class="l">Ø Stimmung</div><div class="v">${fmt(A.avgMood)}<small> / 5</small></div><div class="d">Ø Schlaf ${A.avgSleep == null ? '–' : fmt(A.avgSleep) + ' Std.'}</div></div>
+  <div class="kpi"><div class="l">Eintrag-Serie</div><div class="v">${demo ? '–' : streak()}<small> Tage</small></div><div class="d">am Stück eingetragen</div></div>
+ </div>`;
+ if (overuse) html += `<p class="note warn">In den letzten 30 Tagen hast du an ${last30.medDays} Tagen Akutmedikamente genommen${last30.tripDays ? ` (${last30.tripDays} Tage Triptan)` : ''}. Sehr häufige Einnahme (Triptane ab ca. 10, einfache Schmerzmittel ab ca. 15 Tagen im Monat) kann selbst Kopfschmerzen begünstigen – bitte sprich das bei deiner Ärztin an.</p>`;
+ html += `<div class="card"><h3>${weekly ? 'Kopfwehtage pro Woche' : 'Schmerzstärke pro Tag'}</h3><p class="sub">${weekly ? 'Anzahl Tage mit Kopfschmerzen je Kalenderwoche' : 'Balken = Kopfweh (Farbe & Höhe = Stärke), Punkt = schmerzfrei eingetragen'}</p><div class="fig" id="f-pain" style="min-height:220px"><svg></svg></div>
+ ${weekly ? '' : '<div class="legend"><span><i class="ramp"></i>Stärke 1 → 10</span><span><i class="dot" style="background:var(--lav)"></i>schmerzfrei</span></div>'}</div>
+ <div class="card"><h3>Stimmung, Energie & Stress</h3><p class="sub">${weekly ? 'Wochendurchschnitt auf der Skala 1–5' : (smooth ? 'Gleitender 7-Tage-Durchschnitt, Skala 1–5' : 'Skala 1–5') + ' · rosa hinterlegt: Tage mit Kopfschmerzen'}</p><div class="fig" id="f-mood"><svg></svg></div>
+ <div class="legend"><span><i class="dot" style="background:var(--c1)"></i>Stimmung</span><span><i class="dot" style="background:var(--c2)"></i>Energie</span><span><i class="dot" style="background:var(--c3)"></i>Stress</span>${weekly ? '' : '<span><i style="background:var(--rose);opacity:.3"></i>Kopfwehtag</span>'}</div></div>
+ <div class="card"><h3>Was Wölkchen aufgefallen ist</h3>${ins.length ? `<ul class="ins">${ins.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="hint" style="margin-top:10px">Das sind Hinweise aus deinen Einträgen, keine Beweise – je mehr Tage, desto verlässlicher.</p>` : '<p class="hint" style="margin-top:8px">Noch keine deutlichen Muster. Sobald mehr Tage zusammenkommen, erscheinen hier automatische Hinweise.</p>'}</div>
+ <div class="grid">`;
+ // Vortag
+ const pv = A.prevCmp.filter(m => m.na && m.nb);
+ html += `<div class="card"><h3>Der Tag davor</h3><p class="sub">Durchschnitt am Vortag – vor Kopfwehtagen vs. vor schmerzfreien Tagen</p>
+ ${pv.length ? `<div class="rows">${pv.map(m => { const P = v => ((v - m.min) / (m.max - m.min) * 100); const a = P(m.a), b = P(m.b); return `<div class="row" data-tip="${esc(`${m.label} am Vortag\nvor Kopfwehtagen: ${fmt(m.a)} (${m.na} Tage)\nvor schmerzfreien Tagen: ${fmt(m.b)} (${m.nb} Tage)`)}"><span class="rl">${m.label}</span><span class="rt"><b class="ln" style="left:${Math.min(a, b).toFixed(1)}%;width:${Math.abs(a - b).toFixed(1)}%"></b><b class="pt b" style="left:${b.toFixed(1)}%"></b><b class="pt a" style="left:${a.toFixed(1)}%"></b></span><span class="rv">${fmt(m.a)} · ${fmt(m.b)}</span></div>`; }).join('')}</div>
+ <div class="legend"><span><i class="dot" style="background:var(--rose)"></i>vor Kopfwehtag (1. Zahl)</span><span><i class="dot" style="background:var(--c1)"></i>vor schmerzfreiem Tag (2. Zahl)</span></div>` : '<p class="hint" style="margin-top:8px">Braucht aufeinanderfolgende Einträge mit und ohne Kopfweh.</p>'}</div>`;
+ // Auslöser
+ html += `<div class="card"><h3>Mögliche Auslöser</h3><p class="sub">Wie oft am selben oder nächsten Tag Kopfweh folgte. Strich = dein Durchschnitt (${pct(A.fac.base.rate)}).</p>
+ ${A.fac.list.length ? rows(A.fac.list.map(f => ({ label: f.name, w: f.rate, base: A.fac.base.rate, text: `${f.hit} von ${f.n}`, tip: `${f.name}\nan ${f.n} Tagen eingetragen\ndanach Kopfweh: ${f.hit}× (${pct(f.rate)})\nDurchschnitt: ${pct(A.fac.base.rate)}` }))) : '<p class="hint" style="margin-top:8px">Trag Auslöser auch an schmerzfreien Tagen ein – ab 2 Nennungen erscheinen sie hier.</p>'}</div>`;
+ // Symptome
+ const hs = A.ha.length || 1;
+ html += `<div class="card"><h3>Begleitsymptome</h3><p class="sub">Anteil der Kopfwehtage</p>${A.symptoms.length ? rows(A.symptoms.slice(0, 10).map(([s, n]) => ({ label: s, w: n / hs, text: pct(n / hs), tip: `${s}: an ${n} von ${A.ha.length} Kopfwehtagen` }))) : '<p class="hint" style="margin-top:8px">Noch keine Begleitsymptome eingetragen.</p>'}
+ ${A.auraTypes.length ? `<p class="sub2" style="margin-top:14px">Aura</p>${rows(A.auraTypes.map(([s, n]) => ({ label: s, w: n / hs, color: 'var(--peach)', text: n + '×', tip: `${s}: ${n}×` })))}` : ''}</div>`;
+ // Medis
+ html += `<div class="card"><h3>Medikamente</h3><p class="sub">Balken = durchschnittliche Wirkung (0 keine – 3 schmerzfrei)</p>${A.meds.length ? rows(A.meds.map(m => ({ label: m.name, w: (m.avgEff ?? 0) / 3, color: 'var(--lav)', text: `${m.avgEff == null ? '–' : 'Ø ' + fmt(m.avgEff)} · ${m.n}×`, tip: `${m.name}\n${m.n} Einnahmen an ${m.days} Tagen\nØ Wirkung: ${m.avgEff == null ? 'nicht bewertet' : fmt(m.avgEff) + ' von 3'}` }))) : '<p class="hint" style="margin-top:8px">Noch keine Medikamente eingetragen.</p>'}</div>`;
+ // Seite, Charakter
+ html += `<div class="card"><h3>Seite & Charakter</h3><p class="sub">Anteil der Kopfwehtage</p>${rows(A.sides.map(([s, n]) => ({ label: s, w: n / hs, text: n + '×', tip: `${s}: ${n} von ${A.ha.length} Kopfwehtagen` })))}
+ ${A.qualities.length ? `<p class="sub2" style="margin-top:14px">Wie es sich anfühlt</p>${rows(A.qualities.map(([s, n]) => ({ label: s, w: n / hs, text: n + '×', tip: `${s}: ${n}×` })))}` : ''}</div>`;
+ // Wochentag & Uhrzeit
+ html += `<div class="card"><h3>Wochentage</h3><p class="sub">Anteil der Tage mit Kopfweh je Wochentag</p>${rows(A.wd.map(x => ({ label: WDL[x.d], w: x.n ? x.h / x.n : 0, text: `${x.h} von ${x.n}`, tip: `${WDL[x.d]}: an ${x.h} von ${x.n} eingetragenen ${WDL[x.d]}en Kopfweh` })))}</div>`;
+ const bmax = Math.max(1, ...A.blocks.map(b => b[1]));
+ html += `<div class="card"><h3>Tageszeit</h3><p class="sub">Wann die Kopfschmerzen begonnen haben</p>${rows(A.blocks.map(([l, n]) => ({ label: l, w: n / bmax, color: 'var(--peach)', text: n + '×', tip: `${l}: ${n}× Beginn` })))}</div>`;
+ if (A.cycle) html += `<div class="card"><h3>Zyklus</h3><p class="sub">Kopfwehtage rund um den Periodenbeginn (2 Tage davor bis 3 Tage danach)</p>${rows([{ label: 'Rund um die Periode', w: A.cycle.of ? A.cycle.near / A.cycle.of : 0, text: `${A.cycle.near} von ${A.cycle.of}`, tip: `${A.cycle.starts} Periodenbeginne im Zeitraum` }])}<p class="hint" style="margin-top:10px">Häufen sich Kopfschmerzen hier, spricht man von menstrueller Migräne – dafür gibt es eigene Behandlungsmöglichkeiten.</p></div>`;
+ html += `</div>`;
+ box.innerHTML = html;
+ // Diagramme zeichnen
+ if (!weekly) {
+  const ks = A.days;
+  tsChart($('#f-pain'), { n: ks.length, kind: 'bar', min: 0, max: 10, ticks: [0, 5, 10], zeroDot: true, xl: i => shortDate(ks[i]),
+   vals: ks.map(k => { const e = data[k]; return !e || e.headache == null ? null : e.headache ? (e.pain?.intensity ?? 5) : 0; }), color: v => pc(v),
+   tip: i => { const e = data[ks[i]]; let t = dayLabel(ks[i]); if (!e || e.headache == null) return t + '\nKein Eintrag zu Kopfweh'; if (!e.headache) return t + '\nSchmerzfrei'; t += `\nKopfweh, Stärke ${e.pain?.intensity ?? '?'}`; const h = durH(e.pain); if (h != null) t += ` · ${durText(h)}`; if ((e.meds || []).length) t += '\n' + e.meds.map(m => medName(m) + (m.effect != null ? ` (Wirkung ${m.effect})` : '')).join(', '); return t; } });
+  const raw = f => ks.map(k => data[k]?.[f] ?? null);
+  const sv = f => { const r = raw(f); if (!smooth) return r; return r.map((_, i) => { const w = r.slice(Math.max(0, i - 3), i + 4).filter(v => v != null); return w.length >= 2 ? avg(w) : null; }); };
+  tsChart($('#f-mood'), { n: ks.length, kind: 'line', min: 1, max: 5, ticks: [1, 3, 5], xl: i => shortDate(ks[i]), bands: ks.map(k => data[k]?.headache === true),
+   series: [{ vals: sv('mood'), color: 'var(--c1)' }, { vals: sv('energy'), color: 'var(--c2)' }, { vals: sv('stress'), color: 'var(--c3)' }],
+   tip: i => { const e = data[ks[i]]; if (!e) return dayLabel(ks[i]) + '\nKein Eintrag'; return `${dayLabel(ks[i])}\nStimmung ${e.mood ?? '–'} · Energie ${e.energy ?? '–'} · Stress ${e.stress ?? '–'}${e.headache ? '\nKopfwehtag' : ''}`; } });
+ } else {
+  const wk = []; const map = new Map();
+  A.days.forEach(k => { const w = weekKey(k); if (!map.has(w)) { map.set(w, { k: w, h: 0, rec: 0, mood: [], energy: [], stress: [] }); wk.push(map.get(w)); } const r = map.get(w), e = data[k]; if (!e) return; r.rec++; if (e.headache) r.h++; ['mood','energy','stress'].forEach(f => e[f] != null && r[f].push(e[f])); });
+  tsChart($('#f-pain'), { n: wk.length, kind: 'bar', min: 0, max: 7, ticks: [0, 3, 7], xl: i => shortDate(wk[i].k), vals: wk.map(w => w.rec ? w.h : null), color: () => 'var(--rose)',
+   tip: i => `Woche ab ${shortDate(wk[i].k)}\n${wk[i].h} Kopfwehtage · ${wk[i].rec} eingetragen` });
+  tsChart($('#f-mood'), { n: wk.length, kind: 'line', min: 1, max: 5, ticks: [1, 3, 5], xl: i => shortDate(wk[i].k),
+   series: ['mood','energy','stress'].map((f, j) => ({ vals: wk.map(w => avg(w[f])), color: ['var(--c1)','var(--c2)','var(--c3)'][j] })),
+   tip: i => `Woche ab ${shortDate(wk[i].k)}\nStimmung ${fmt(avg(wk[i].mood))} · Energie ${fmt(avg(wk[i].energy))} · Stress ${fmt(avg(wk[i].stress))}` });
+ }
+}
+
+/* ---------- Export ---------- */
+const csvCell = v => { const s = String(v ?? ''); return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const yn = v => v === true ? 'ja' : v === false ? 'nein' : '';
+function rowFor(k, e) {
+ const ha = e.headache === true, p = e.pain || {}, h = ha ? durH(p) : null;
+ const byKind = kind => e.meds.filter(m => m.kind === kind).map(m => [m.detail, m.time, m.effect != null ? 'Wirkung ' + m.effect : ''].filter(Boolean).join(' ') || 'ja').join(' | ');
+ return {
+  Datum: k, Wochentag: WDL[parseKey(k).getDay()], Kopfschmerzen: yn(e.headache), Staerke: ha ? p.intensity ?? '' : '', Seite: ha ? p.side || '' : '', Charakter: ha ? p.quality.join(', ') : '',
+  Beginn: ha ? p.start : '', Ende: ha ? (p.ongoing ? 'hält an' : p.end) : '', Dauer_Std: h != null ? fmt(h, 1) : '', Aura: ha ? yn(p.aura) : '', Aura_Art: ha && p.aura ? p.auraTypes.join(', ') : '',
+  Begleitsymptome: ha && p.hasSymptoms ? p.symptoms.join(', ') : (ha && p.hasSymptoms === false ? 'keine' : ''),
+  Triptan: byKind('Triptan'), Seractil: byKind('Seractil'), Ibuprofen: byKind('Ibuprofen'),
+  Andere_Medikamente: e.meds.filter(m => m.kind === 'Andere').map(m => [m.detail || 'Anderes', m.time, m.effect != null ? 'Wirkung ' + m.effect : ''].filter(Boolean).join(' ')).join(' | '),
+  Ausloeser: e.triggers.join(', '), Stimmung_1_5: e.mood ?? '', Energie_1_5: e.energy ?? '', Stress_1_5: e.stress ?? '', Gefuehle: e.feelings.join(', '),
+  Schlaf_Std: e.sleepH != null ? fmt(e.sleepH, 1) : '', Schlafqualitaet_1_5: e.sleepQ ?? '', Wasser_Glaeser: e.water ?? '', Koffein_Tassen: e.caffeine ?? '',
+  Mahlzeiten: e.meals || '', Bewegung: yn(e.activity), Periode: yn(e.period), Notiz: (e.note || '').replace(/\s+/g, ' ').trim()
+ };
+}
+function exportRows(data, from, to) { return Object.keys(data).filter(k => k >= from && k <= to).sort().map(k => rowFor(k, normalize(data[k], k))); }
+function buildCSV(data, from, to) {
+ const r = exportRows(data, from, to); if (!r.length) return '';
+ const cols = Object.keys(r[0]);
+ return '﻿' + [cols.join(';'), ...r.map(o => cols.map(c => csvCell(o[c])).join(';'))].join('\r\n');
+}
+function buildPrompt(data, from, to) {
+ const r = exportRows(data, from, to).map(o => ({ ...o, Notiz: o.Notiz.slice(0, 220) }));
+ const cols = r.length ? Object.keys(r[0]) : [];
+ const csv = [cols.join(';'), ...r.map(o => cols.map(c => csvCell(o[c])).join(';'))].join('\n');
+ return `Du bist eine einfühlsame, sachkundige Assistenz für Kopfschmerz- und Migränetagebücher. Analysiere das folgende Tagebuch einer Person mit Migräne (Zeitraum ${from} bis ${to}, ${r.length} eingetragene Tage).
+
+Bitte:
+1. Fasse kurz zusammen: Häufigkeit, Stärke, Dauer und Verlauf der Kopfschmerzen.
+2. Suche nach möglichen Mustern und Auslösern – vor allem nach Zusammenhängen zwischen dem VORTAG (Stimmung, Stress, Schlaf, Trinkmenge, Koffein, Mahlzeiten, Periode, Auslöser) und Kopfschmerztagen, aber auch am selben Tag. Nenne jeweils, wie oft etwas zutraf, und wie belastbar der Hinweis bei dieser Datenmenge ist.
+3. Bewerte die Medikamente: Wie oft eingenommen, wie gut gewirkt? Weise darauf hin, falls die Einnahmetage in Richtung Medikamentenübergebrauch gehen (Triptane ab ca. 10, einfache Schmerzmittel ab ca. 15 Tagen pro Monat).
+4. Gib 3–5 freundliche, konkrete Ideen, was sie beobachten oder ausprobieren könnte, und formuliere 3–5 Fragen für das nächste Gespräch mit der Ärztin.
+
+Schreibe auf Deutsch, in Du-Form, warm und klar, mit kurzen Überschriften und Aufzählungen. Stelle keine Diagnosen und erwähne, dass dies keine ärztliche Beratung ersetzt.
+
+Legende: Staerke 1–10; Wirkung der Medikamente 0 = keine, 1 = leicht besser, 2 = deutlich besser, 3 = schmerzfrei; Stimmung/Energie/Schlafqualität 1 = schlecht bis 5 = sehr gut; Stress 1 = entspannt bis 5 = sehr gestresst. Leere Felder = nicht angegeben.
+
+Daten (CSV, Semikolon-getrennt):
+${csv}`;
+}
+function md(t) {
+ const inl = s => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+ return esc(t).split('\n').map(l => {
+  if (/^#{1,6}\s/.test(l)) return `<h4>${inl(l.replace(/^#+\s/, ''))}</h4>`;
+  if (/^\s*([-*•]|\d+\.)\s/.test(l)) return `<li>${inl(l.replace(/^\s*([-*•]|\d+\.)\s/, ''))}</li>`;
+  return l.trim() ? `<p>${inl(l)}</p>` : '';
+ }).join('').replace(/(?:<li>.*?<\/li>)+/g, m => `<ul>${m}</ul>`);
+}
+function reportHTML(data, from, to) {
+ const A = analyze(data, from, to);
+ const per30 = A.days.length ? A.ha.length / A.days.length * 30 : 0;
+ const top = (arr, n = 8) => arr.slice(0, n).map(([s, c]) => `<li>${esc(s)} <span>(${c}×)</span></li>`).join('') || '<li>keine Angaben</li>';
+ const haRows = A.ha.map(k => { const e = normalize(data[k], k), p = e.pain, h = durH(p);
+  return `<tr><td>${esc(shortDate(k) + k.slice(0, 4))}</td><td>${esc(p.start || '')}${p.start ? '–' : ''}${esc(p.ongoing ? 'anhaltend' : p.end || '')}</td><td class="n">${h != null ? esc(durText(h)) : ''}</td><td class="n">${p.intensity ?? ''}</td><td>${esc(p.side || '')}</td><td>${esc(p.quality.join(', '))}</td><td>${p.aura ? 'ja' + (p.auraTypes.length ? ': ' + esc(p.auraTypes.join(', ')) : '') : p.aura === false ? 'nein' : ''}</td><td>${esc(p.hasSymptoms ? p.symptoms.join(', ') : '')}</td><td>${esc(e.meds.map(m => medName(m) + (m.kind !== 'Andere' && m.detail ? ' ' + m.detail : '') + (m.time ? ' ' + m.time : '') + (m.effect != null ? ` (W ${m.effect})` : '')).join('; '))}</td></tr>`; }).join('');
+ const medRows = A.meds.map(m => `<tr><td>${esc(m.name)}${m.details.length ? ' <span>(' + esc(m.details.join(', ')) + ')</span>' : ''}</td><td class="n">${m.n}</td><td class="n">${m.days}</td><td class="n">${m.avgEff == null ? '–' : fmt(m.avgEff) + ' / 3'}</td></tr>`).join('');
+ return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kopfschmerz-Bericht ${esc(settings.name)}</title>
+<style>body{font:13px/1.45 -apple-system,Segoe UI,Roboto,sans-serif;color:#1d1626;max-width:980px;margin:28px auto;padding:0 20px}h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:24px 0 8px;border-bottom:2px solid #e9e1f5;padding-bottom:4px}.meta{color:#5a5066}.k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.k div{border:1px solid #e4dcef;border-radius:10px;padding:10px 12px}.k b{display:block;font-size:20px}.k span{color:#5a5066;font-size:12px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ece6f3;padding:5px 6px;text-align:left;vertical-align:top}th{background:#f6f2fb;font-size:11.5px}td.n{text-align:right;white-space:nowrap}ul{margin:4px 0;padding-left:18px;columns:2}li span,td span{color:#6a6175}.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}.foot{margin-top:28px;font-size:11px;color:#6a6175}.pr{float:right;background:#2a1b3d;color:#fff;border:0;border-radius:99px;padding:9px 16px;font-weight:700;cursor:pointer}@media print{.pr{display:none}body{margin:0}h2{break-after:avoid}tr{break-inside:avoid}}@media(max-width:640px){.k,.two{grid-template-columns:1fr 1fr}ul{columns:1}}</style></head><body>
+<button class="pr" onclick="window.print()">Drucken / als PDF speichern</button>
+<h1>Kopfschmerz- &amp; Migränetagebuch${settings.name ? ' – ' + esc(settings.name) : ''}</h1>
+<p class="meta">Zeitraum: ${esc(shortDate(from) + from.slice(0, 4))} bis ${esc(shortDate(to) + to.slice(0, 4))} (${A.days.length} Tage, davon ${A.rec.length} eingetragen) · erstellt am ${esc(shortDate(today()) + today().slice(0, 4))}</p>
+<div class="k"><div><b>${A.ha.length}</b><span>Kopfschmerztage (≈ ${fmt(per30)} pro 30 Tage)</span></div><div><b>${fmt(A.avgInt)}</b><span>Ø Stärke (1–10)</span></div><div><b>${A.avgDur == null ? '–' : fmt(A.avgDur) + ' Std.'}</b><span>Ø Dauer</span></div><div><b>${A.aura}</b><span>Tage mit Aura</span></div>
+<div><b>${A.medDays}</b><span>Tage mit Akutmedikation</span></div><div><b>${A.tripDays}</b><span>Tage mit Triptan</span></div><div><b>${A.anaDays}</b><span>Tage mit anderen Schmerzmitteln</span></div><div><b>${fmt(A.avgMood)}</b><span>Ø Stimmung (1–5) · Ø Schlaf ${A.avgSleep == null ? '–' : fmt(A.avgSleep) + ' Std.'}</span></div></div>
+<h2>Akutmedikation</h2>${medRows ? `<table><tr><th>Medikament</th><th>Einnahmen</th><th>Tage</th><th>Ø Wirkung (0 keine – 3 schmerzfrei)</th></tr>${medRows}</table>` : '<p>Keine Einnahmen dokumentiert.</p>'}
+<div class="two"><div><h2>Häufigste Begleitsymptome</h2><ul>${top(A.symptoms)}</ul><h2>Schmerzcharakter</h2><ul>${top(A.qualities)}</ul></div><div><h2>Genannte Auslöser an Kopfschmerztagen</h2><ul>${top(A.triggersHa)}</ul><h2>Seite</h2><ul>${A.sides.filter(s => s[1]).map(([s, n]) => `<li>${s} <span>(${n}×)</span></li>`).join('') || '<li>keine Angaben</li>'}</ul></div></div>
+${A.cycle ? `<h2>Zyklus</h2><p>${A.cycle.near} von ${A.cycle.of} Kopfschmerztagen lagen im Fenster 2 Tage vor bis 3 Tage nach Periodenbeginn (${A.cycle.starts} Periodenbeginne im Zeitraum).</p>` : ''}
+<h2>Kopfschmerztage im Detail</h2>${haRows ? `<table><tr><th>Datum</th><th>Zeit</th><th>Dauer</th><th>Stärke</th><th>Seite</th><th>Charakter</th><th>Aura</th><th>Begleitsymptome</th><th>Medikation (W = Wirkung 0–3)</th></tr>${haRows}</table>` : '<p>Keine Kopfschmerztage im Zeitraum.</p>'}
+<p class="foot">Selbst erfasst mit dem Tagebuch „Wolkenlos“. Die Angaben beruhen auf der eigenen Einschätzung der Patientin.</p></body></html>`;
+}
+function renderExport() {
+ const data = getData(), [from, to] = bounds(data), A = analyze(data, from, to);
+ const prompt = buildPrompt(data, from, to);
+ $('#v-export').innerHTML = `${demo ? demoBanner() : ''}<div class="dhead"><div class="t"><h1>Teilen & exportieren</h1><p class="lead" style="margin-top:6px">Für das nächste Gespräch mit der Ärztin, für eine KI-Einschätzung oder als Sicherung.</p></div>${rangeSeg()}</div>
+ <div class="grid">
+ <div class="card"><h3>Für die Ärztin</h3><p class="sub">Übersichtlicher Bericht mit Kopfschmerzkalender, Medikamenten, Begleitsymptomen und Auslösern. Im Browser öffnen und als PDF drucken.</p>
+ <ul class="mini"><li><b>${A.ha.length}</b> Kopfschmerztage von ${A.rec.length} eingetragenen</li><li>Ø Stärke <b>${fmt(A.avgInt)}</b> · Ø Dauer <b>${A.avgDur == null ? '–' : fmt(A.avgDur) + ' Std.'}</b></li><li><b>${A.medDays}</b> Tage mit Akutmedikation, davon <b>${A.tripDays}</b> mit Triptan</li><li><b>${A.aura}</b> Tage mit Aura</li></ul>
+ <div class="btns"><button type="button" class="btn rose" data-act="dl-report">Arztbericht (.html)</button><button type="button" class="btn ghost" data-act="dl-csv">Tabelle für Excel (.csv)</button></div></div>
+ <div class="card"><h3>KI-Meinung einholen</h3><p class="sub">${sample ? 'Claude schaut sich deine Einträge an und sucht nach Mustern – oder du kopierst Anleitung und Daten in eine KI deiner Wahl.' : 'Schick Anleitung und Daten direkt an eine KI-App (z. B. Claude oder ChatGPT) oder kopiere sie und füge sie dort ein.'}</p>
+ <div class="btns" style="margin-top:14px">${sample ? '<button type="button" class="btn rose" data-act="ai-run">Claude analysieren lassen</button>' : ''}${touchDev && navigator.share && !sample ? '<button type="button" class="btn rose" data-act="ai-share">An KI-App senden</button>' : ''}<button type="button" class="btn ghost" data-act="ai-copy">Anleitung + Daten kopieren</button><button type="button" class="btn ghost" data-act="ai-dl">Als Textdatei</button></div>
+ <div class="ai" id="ai-out" hidden></div>
+ <details><summary>Was genau geteilt wird</summary><textarea readonly rows="8">${esc(prompt)}</textarea></details></div>
+ <div class="card"><h3>Sicherung</h3><p class="sub">${esc(storageText())} Eine Sicherung kannst du jederzeit wieder einspielen – auch auf einem neuen Handy.</p>
+ <div class="btns" style="margin-top:14px"><button type="button" class="btn ghost" data-act="dl-backup">Sicherung speichern</button><label class="btn ghost" tabindex="0">Sicherung einspielen<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
+ <p style="margin-top:16px"><button type="button" class="tiny danger" data-act="del-all">Alle Einträge löschen …</button></p></div>
+ </div>`;
+}
+const PFX = () => (settings.name ? settings.name.replace(/[^\wÄÖÜäöüß-]+/g, '_') + '_' : '');
+
+/* ---------- Beispieldaten ---------- */
+function makeDemo() {
+ let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+ const pick = (a, n) => a.filter(() => r() < n / a.length);
+ const out = {}, t = today(); const cl = v => Math.max(1, Math.min(5, Math.round(v)));
+ for (let i = 119; i >= 0; i--) {
+  const k = addDays(t, -i); if (r() < 0.07) continue;
+  const prev = out[addDays(k, -1)], cday = (140 - i) % 28;
+  const stress = cl(1 + r() * 4.6), sleepH = Math.round((5 + r() * 4) * 2) / 2, mood = cl(4.3 - (stress - 3) * 0.6 + (r() - 0.5) * 1.6);
+  let p = 0.1; if (prev) { if (prev.sleepH < 6) p += 0.28; if (prev.stress >= 4) p += 0.22; if (prev.mood <= 2) p += 0.12; if (prev.water < 4) p += 0.1; } if (cday >= 26 || cday <= 1) p += 0.3;
+  const e = { ...blank(k), mood, energy: cl(mood - 0.6 + r() * 1.2 + (sleepH - 7) * 0.4), stress, sleepH, sleepQ: cl(sleepH - 3.6 + r()), water: 2 + Math.floor(r() * 7), caffeine: Math.floor(r() * 4.5), meals: r() < 0.18 ? 'Mahlzeit ausgelassen' : 'Regelmäßig', activity: r() < 0.55, period: cday < 5, feelings: pick(mood >= 4 ? ['Fröhlich','Ruhig','Dankbar','Motiviert'] : ['Gestresst','Gereizt','Erschöpft','Traurig','Überfordert'], 1.4), headache: r() < p, updatedAt: 1 };
+  if (stress >= 4 && r() < 0.8) e.triggers.push('Stress'); if (sleepH < 6) e.triggers.push('Zu wenig Schlaf'); if (r() < 0.1) e.triggers.push('Wetterumschwung'); if (r() < 0.07) e.triggers.push('Alkohol'); if (r() < 0.2) e.triggers.push('Viel Bildschirmzeit'); if (e.meals !== 'Regelmäßig') e.triggers.push('Mahlzeit ausgelassen'); if (prev && prev.stress >= 4 && stress <= 2 && r() < 0.5) e.triggers.push('Entspannung nach Stress');
+  if (e.headache) {
+   const int = Math.min(10, 3 + Math.floor(r() * 7)), sh = 6 + Math.floor(r() * 14), du = 3 + Math.floor(r() * 12);
+   e.pain = { intensity: int, side: ['Links','Links','Rechts','Beidseitig'][Math.floor(r() * 4)], quality: int >= 6 ? ['Pochend / pulsierend'] : ['Drückend'], start: pad(sh) + ':' + pad(Math.floor(r() * 4) * 15), end: pad((sh + du) % 24) + ':00', ongoing: false, aura: r() < 0.22, auraTypes: [], hasSymptoms: true, symptoms: ['Lichtempfindlichkeit', ...pick(['Geräuschempfindlichkeit','Übelkeit','Erschöpfung / Müdigkeit','Gedrückte Stimmung','Nacken- oder Schulterschmerzen','Schwindel'], 2.2)] };
+   if (e.pain.aura) e.pain.auraTypes = ['Flimmern / Zickzacklinien'];
+   if (int >= 6) e.meds.push({ kind: 'Triptan', detail: 'Sumatriptan 50 mg', time: e.pain.start, effect: 1 + Math.floor(r() * 3) });
+   else if (r() < 0.7) e.meds.push({ kind: r() < 0.5 ? 'Seractil' : 'Ibuprofen', detail: '400 mg', time: e.pain.start, effect: Math.floor(r() * 3) });
+  }
+  out[k] = e;
+ }
+ return out;
+}
+
+/* ---------- Navigation ---------- */
+function closeOv() { $$('.ov').forEach(o => o.hidden = true); }
+function go(v, fromHash) {
+ flush(); closeOv(); hideTip();
+ if (!VIEWS.includes(v)) v = 'heute';
+ view = v;
+ VIEWS.forEach(x => $('#v-' + x).hidden = x !== v);
+ $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.view === v));
+ if (v === 'heute') renderHeute(); else if (v === 'kalender') renderKal(); else if (v === 'muster') renderMuster(); else renderExport();
+ if (!fromHash && location.hash.slice(1) !== v) { try { history.replaceState(null, '', '#' + v); } catch (_) {} }
+ scrollTo(0, 0);
+}
+function rerender() { if (view === 'kalender') renderKal(); else if (view === 'muster') renderMuster(); else if (view === 'export') renderExport(); }
+function openSettings() {
+ $('#setName').value = settings.name || '';
+ $('#setStore').textContent = storageText();
+ $('#set').hidden = false;
+}
+
+/* ---------- Aktionen ---------- */
+const actions = {
+ settings: openSettings,
+ 'close-ov': () => { if (!$('#set').hidden) { const n = $('#setName').value.trim().slice(0, 40); if (n !== settings.name) { settings.name = n; settings.askedName = true; persistSettings(); if (view === 'heute') renderHeute(); } } closeOv(); },
+ demo: () => { demo = makeDemo(); closeOv(); range = '90'; go(view === 'heute' ? 'muster' : view); toast('Beispieldaten geladen – nur zum Ansehen.'); },
+ 'demo-off': () => { demo = null; rerender(); },
+ 'save-name': () => { const v = ($('#nm')?.value || '').trim().slice(0, 40); settings.name = v; settings.askedName = true; persistSettings(); renderHeute(); if (v) toast('Schön, dich kennenzulernen, ' + v + ' ♡'); },
+ 'skip-name': () => { settings.askedName = true; persistSettings(); renderHeute(); },
+ day: el => { const k = addDays(curDate, +el.dataset.d); if (k > today()) return; flush(); curDate = k; loadDraft(k); renderHeute(); },
+ 'to-today': () => { flush(); curDate = today(); loadDraft(curDate); renderHeute(); },
+ 'open-day': el => { flush(); curDate = el.dataset.d; loadDraft(curDate); step = 0; if (demo) { demo = null; toast('Beispieldaten beendet.'); } go('heute'); },
+ month: el => { const [y, m] = calMonth.split('-').map(Number); const d = new Date(y, m - 1 + +el.dataset.d, 1); calMonth = keyOf(d).slice(0, 7); renderKal(); },
+ range: el => { range = el.dataset.v; if (aiCtl) aiCtl.abort(); rerender(); },
+ side: el => { const cur = draft.pain.side, v = el.dataset.v; let L = cur === 'Links' || cur === 'Beidseitig', R = cur === 'Rechts' || cur === 'Beidseitig'; if (v === 'Links') L = !L; else R = !R; draft.pain.side = L && R ? 'Beidseitig' : L ? 'Links' : R ? 'Rechts' : null; after(); },
+ 'med-toggle': el => { const k = el.dataset.k; if (draft.meds.some(m => m.kind === k)) draft.meds = draft.meds.filter(m => m.kind !== k); else draft.meds.push(newMed(k)); after(); },
+ 'med-other': () => { draft.meds.push(newMed('Andere')); after(); },
+ 'med-dup': el => { const i = +el.dataset.i, m = draft.meds[i]; draft.meds.splice(i + 1, 0, newMed(m.kind, m.detail)); after(); },
+ 'med-del': el => { draft.meds.splice(+el.dataset.i, 1); after(); },
+ 'add-custom': el => addCustom(el.dataset.k, el.dataset.p),
+ 'del-custom': el => { const k = el.dataset.k; settings[k] = settings[k].filter(x => x !== el.dataset.v); persistSettings(); renderStepArea(); },
+ finish: () => { flush(); if (!entries[curDate]) { toast('Trag erst etwas ein ♡'); return; } if (draft.headache == null) { step = 1; renderStepArea(true); toast('Eine Frage noch: Hattest du heute Kopfweh?'); return; } showDone(); },
+ now: el => { const p = el.dataset.p; setP(draft, p, nowHM()); if (p === 'pain.end') draft.pain.ongoing = false; after(); },
+ 'med-add': el => { draft.meds.push(newMed('Andere', el.dataset.v)); after(); },
+ 'del-entry': el => {
+  if (!el.dataset.armed) { el.dataset.armed = '1'; el.textContent = 'Wirklich löschen? Nochmal tippen.'; setTimeout(() => { if (el.isConnected) { delete el.dataset.armed; el.textContent = 'Eintrag für diesen Tag löschen'; } }, 4000); return; }
+  clearTimeout(saveT); dirty = false; delete entries[curDate]; persist(curDate); loadDraft(curDate); step = 0; renderHeute(); toast('Eintrag gelöscht');
+ },
+ 'dl-csv': () => { const data = getData(), [f, t] = bounds(data), c = buildCSV(data, f, t); if (!c) { toast('Keine Einträge im Zeitraum.'); return; } saveFile(`${PFX()}Migraene-Tagebuch_${f}_bis_${t}.csv`, c, 'text/csv'); },
+ 'dl-report': () => { const data = getData(), [f, t] = bounds(data); saveFile(`${PFX()}Arztbericht_${f}_bis_${t}.html`, reportHTML(data, f, t), 'text/html'); },
+ 'dl-backup': async () => {
+  const ok = await saveFile(`Wolkenlos-Sicherung_${today()}.json`, JSON.stringify({ app: 'wolkenlos', version: 1, exported: new Date().toISOString(), settings, entries }, null, 1), 'application/json');
+  if (!ok) return;
+  settings.lastBackup = Date.now(); settings.backupSnooze = 0; persistSettings(); toast('Sicherung erstellt ♡');
+  if (!$('#set').hidden) $('#setStore').textContent = storageText();
+  if (view === 'heute') { const b = $('#bk'); if (b) b.remove(); } else if (view === 'export') renderExport();
+ },
+ 'inst-hide': () => { settings.installHidden = true; persistSettings(); const c = $('#inst'); if (c) c.remove(); },
+ 'bk-later': () => { settings.backupSnooze = Date.now() + 2 * 864e5; persistSettings(); const b = $('#bk'); if (b) b.remove(); },
+ 'ai-share': async () => { const data = getData(), [f, t] = bounds(data); try { await navigator.share({ title: 'Migräne-Tagebuch – bitte analysieren', text: buildPrompt(data, f, t) }); } catch (e) { if (!e || e.name !== 'AbortError') actions['ai-copy'](); } },
+ 'ai-copy': async () => { const data = getData(), [f, t] = bounds(data); const ok = await copyText(buildPrompt(data, f, t)); toast(ok ? 'Kopiert! Jetzt einfach in die KI einfügen.' : 'Kopieren ging nicht – öffne „Was genau geteilt wird“ und kopiere von dort.'); },
+ 'ai-dl': () => { const data = getData(), [f, t] = bounds(data); saveFile(`KI-Analyse-Anfrage_${f}_bis_${t}.txt`, buildPrompt(data, f, t), 'text/plain'); },
+ 'ai-stop': () => { if (aiCtl) aiCtl.abort(); },
+ 'ai-run': async el => {
+  if (!sample) return;
+  const data = getData(), [f, t] = bounds(data);
+  if (!Object.keys(data).some(k => k >= f && k <= t)) { toast('Keine Einträge im Zeitraum.'); return; }
+  const out = $('#ai-out'), stop = '<p><button type="button" class="btn ghost sm" data-act="ai-stop">Stopp</button></p>';
+  out.hidden = false; out.innerHTML = '<p class="thinking">Claude schaut sich deine Einträge an … das kann bis zu einer Minute dauern.</p>' + stop;
+  el.disabled = true; aiCtl = new AbortController();
+  try {
+   const res = await sample(buildPrompt(data, f, t), { signal: aiCtl.signal, onText: ({ text }) => { out.innerHTML = md(text) + stop; } });
+   out.innerHTML = md(res.text) + (res.truncated ? '<p class="hint">Die Antwort wurde gekürzt – wähle einen kürzeren Zeitraum für mehr Details.</p>' : '') + '<p class="hint">KI-Einschätzung – ersetzt keine ärztliche Beratung.</p>';
+  } catch (e) {
+   const code = e && e.code;
+   const msg = { cancelled: 'Angehalten.', not_granted: 'Die KI-Funktion wurde nicht erlaubt. Nutze stattdessen „Anleitung + Daten kopieren“.', sampling_disabled: 'Die KI ist für dieses Konto nicht verfügbar.', rate_limited: 'Gerade zu viele Anfragen – versuch es später nochmal.', prompt_too_large: 'Zu viele Daten – wähle einen kürzeren Zeitraum.', refused: 'Claude konnte diese Anfrage nicht beantworten.', session_expired: 'Bitte melde dich neu an.' }[code] || 'Da ist etwas schiefgelaufen – versuch es gleich nochmal.';
+   out.innerHTML = (e && e.text ? md(e.text) : '') + `<p class="hint">${esc(msg)}</p>`;
+   if (['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(code)) { sample = null; el.remove(); }
+  } finally { if (el.isConnected) el.disabled = false; aiCtl = null; }
+ },
+ 'del-all': el => {
+  if (!el.dataset.armed) { el.dataset.armed = '1'; el.textContent = 'Sicher? Alle Einträge werden gelöscht. Nochmal tippen.'; setTimeout(() => { if (el.isConnected) { delete el.dataset.armed; el.textContent = 'Alle Einträge löschen …'; } }, 5000); return; }
+  const ks = Object.keys(entries); ks.forEach(k => delete entries[k]); ks.forEach(k => persist(k)); lsSave(); loadDraft(curDate); renderExport(); toast('Alle Einträge gelöscht.');
+ }
+};
+function lastDetail(kind) { const ks = Object.keys(entries).filter(k => k < curDate).sort().reverse(); for (const k of ks) { const m = (entries[k].meds || []).find(x => x.kind === kind && x.detail); if (m) return m.detail; } return ''; }
+function newMed(kind, detail) { return { kind, detail: detail ?? (kind === 'Andere' ? '' : lastDetail(kind)), time: curDate === today() ? nowHM() : '', effect: null }; }
+function addCustom(ck, path) {
+ const inp = $('#add-' + ck); const v = (inp?.value || '').trim().slice(0, 40); if (!v) return;
+ if (!settings[ck].includes(v)) { settings[ck].push(v); persistSettings(); }
+ const arr = getP(draft, path); if (!arr.includes(v)) arr.push(v);
+ after();
+ const n = $('#add-' + ck); if (n) n.focus();
+}
+function after() { touch(); renderStepArea(); }
+const buzz = () => { try { if (navigator.vibrate) navigator.vibrate(8); } catch (_) {} };
+function autoNext(qi, v) {
+ if (v == null || qi < 0 || innerWidth > 760) return;
+ const nx = $$('#stepcard .qb')[qi + 1]; if (!nx) return;
+ const r = nx.getBoundingClientRect();
+ if (r.top > innerHeight - 190 || r.top < 70) setTimeout(() => nx.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+}
+const parseV = (v, t) => t === 'num' ? +v : t === 'bool' ? v === 'true' : v;
+
+/* ---------- Ereignisse ---------- */
+D.addEventListener('click', ev => {
+ const el = ev.target.closest('[data-set],[data-tog],[data-act],[data-step],[data-go],[data-view]');
+ if (!el || el.disabled) return;
+ const ds = el.dataset;
+ if (ds.view) { go(ds.view); return; }
+ if (ds.act) { actions[ds.act] && actions[ds.act](el, ev); return; }
+ if (!draft) return;
+ if (ds.go != null) { flush(); step = +ds.go; renderStepArea(true); return; }
+ if (ds.set) { const qi = $$('#stepcard .qb').indexOf(el.closest('.qb')); const v = parseV(ds.v, ds.t), cur = getP(draft, ds.set), nv = cur === v ? null : v; setP(draft, ds.set, nv); buzz(); after(); const skip = /^meds\./.test(ds.set) || ds.set === 'pain.side' || ((ds.set === 'pain.aura' || ds.set === 'pain.hasSymptoms') && nv === true); if (!skip) autoNext(qi, nv); return; }
+ if (ds.tog) { const arr = getP(draft, ds.tog), i = arr.indexOf(ds.v); if (i < 0) arr.push(ds.v); else arr.splice(i, 1); buzz(); after(); return; }
+ if (ds.step) {
+  const f = ds.step, d = +ds.d, cur = getP(draft, f);
+  const lim = { sleepH: [0, 16], water: [0, 20], caffeine: [0, 12] }[f];
+  let nv = cur == null ? (f === 'sleepH' ? 7 : Math.max(0, d)) : cur + d;
+  nv = Math.max(lim[0], Math.min(lim[1], nv)); setP(draft, f, nv); after();
+ }
+});
+D.addEventListener('input', ev => {
+ const el = ev.target, p = el.dataset && el.dataset.bind; if (!p || !draft) return;
+ const v = el.type === 'checkbox' ? el.checked : el.dataset.t === 'num' ? (el.value === '' ? null : +el.value) : el.value;
+ setP(draft, p, v);
+ touch();
+ if (p === 'pain.ongoing') renderStepArea();
+});
+D.addEventListener('keydown', ev => {
+ const el = ev.target;
+ if (ev.key === 'Enter' && el.dataset && el.dataset.enter) { ev.preventDefault(); if (el.dataset.enter === 'name') actions['save-name'](); else addCustom(el.dataset.enter, el.dataset.p); }
+ if (ev.key === 'Escape') closeOv();
+ if ((ev.key === 'Enter' || ev.key === ' ') && el.tagName === 'LABEL' && el.querySelector('input[type=file]')) { ev.preventDefault(); el.querySelector('input').click(); }
+});
+D.addEventListener('change', async ev => {
+ const el = ev.target; if (el.id !== 'imp' || !el.files || !el.files[0]) return;
+ try {
+  const j = JSON.parse(await el.files[0].text()); const src = j.entries || j; let n = 0;
+  for (const k of Object.keys(src)) {
+   if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) continue;
+   const e = normalize(src[k], k); e.updatedAt = e.updatedAt || Date.now();
+   if (!entries[k] || (entries[k].updatedAt || 0) < e.updatedAt) { entries[k] = e; persist(k); n++; }
+  }
+  if (j.settings) { for (const ck of ['customTriggers','customSymptoms','customFeelings']) settings[ck] = [...new Set([...settings[ck], ...(j.settings[ck] || [])])]; if (!settings.name && j.settings.name) settings.name = String(j.settings.name).slice(0, 40); persistSettings(); }
+  lsSave(); loadDraft(curDate); toast(n ? `${n} Einträge eingespielt ♡` : 'Nichts Neues in der Sicherung gefunden.'); renderExport();
+ } catch (e) { toast('Diese Datei konnte ich nicht lesen.'); }
+ el.value = '';
+});
+D.addEventListener('pointerover', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]'); if (el && el.dataset.tip) { const r = el.getBoundingClientRect(); showTip(r.left + r.width / 2 - 14, r.top, el.dataset.tip); } });
+D.addEventListener('pointerout', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]'); if (el && !el.contains(ev.relatedTarget)) hideTip(); });
+$$('.ov').forEach(o => o.addEventListener('click', ev => { if (ev.target === o) actions['close-ov'](); }));
+addEventListener('hashchange', () => { const v = location.hash.slice(1); if (VIEWS.includes(v) && v !== view) go(v, true); });
+addEventListener('pagehide', flush);
+D.addEventListener('toggle', ev => { const d = ev.target; if (d.classList && d.classList.contains('grpd') && openGroups) { if (d.open) openGroups.add(d.dataset.g); else openGroups.delete(d.dataset.g); } }, true);
+D.addEventListener('visibilitychange', () => { if (D.visibilityState === 'hidden') flush(); else if (view === 'heute' && !dirty && curDate !== today() && !entries[curDate]) { curDate = today(); loadDraft(curDate); renderHeute(); } });
+
+/* ---------- Start ---------- */
+lsLoad();
+try { if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(v => { persisted = v || null; }); } catch (_) {}
+loadDraft(curDate);
+const h0 = location.hash.slice(1);
+go(VIEWS.includes(h0) ? h0 : 'heute', true);
+initCaps();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
